@@ -5,10 +5,12 @@ A static, mobile-first itinerary for 20–28 December 2026. No dependencies, acc
 - `itinerary.js`: dates, public stops, rough travel windows, notes and categories (`travel`, `food`, `see`, `shop`). Add or edit an entry here. Keep dates 20–28 for the current `#dec-XX` URL scheme.
 - `index.html`: lead illustration, route links and copy.
 - `style.css`: responsive layout and colour.
-- `app.js`: dates, filters, local anchors and map links.
+- `app.js`: day navigation, pins, filters and image cards.
+- `routes.js`: daily schematic maps and the sheet’s printed flight/train times, with JST/SGT labels. Match each zero-based card index to the corresponding entry in `itinerary.js`.
+- `photos.js` / `media/`: Wikimedia originals or thumbnails and their authors, source links and licences. Credits surface inline. `art.js` supplies original illustrative placeholders for stops without a verified reusable photo.
 
 Run `python3 -m http.server 8019` from the root and open http://localhost:8019.
 GitHub Pages serves `main` from the repository root. Commit only reviewed public content.
 
 ## Public data
-The source itinerary intentionally isn't linked or committed. Do not add personal addresses, lodging details, exact booked transport details, booking references, seats, guest information or documents. The site is public even though it asks search engines not to index it. 22 December has two conflicting source entries and is marked tentative; dates with no activities remain open.
+The source itinerary intentionally isn't linked or committed. Do not add personal addresses, lodging details, booking codes, seat details, booking references, seats, guest information or documents. The site is public even though it asks search engines not to index it. 22 December has two conflicting source entries and is marked tentative; dates with no activities remain open.

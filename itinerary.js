@@ -29,6 +29,14 @@ export const itinerary = [
         "note": "On arrival, check the local accommodation shuttle."
       },
       {
+        "name": "Station shuttle",
+        "at": "5:00 pm",
+        "where": "Kinosaki Onsen Station",
+        "type": "travel",
+        "note": "Planned pickup after arrival; confirm with the accommodation.",
+        "private": false
+      },
+      {
         "name": "Kiyamachi Street",
         "at": "5:40 pm",
         "type": "see",
@@ -47,14 +55,16 @@ export const itinerary = [
         "at": "6:30 pm",
         "type": "food",
         "where": "Sanpou Nishimuraya, Kinosaki",
-        "note": "Two options in the sheet: Matsuba crab at Sanpou (reservation required), or a casual dinner at Bon."
+        "note": "Two options in the sheet: Matsuba crab at Sanpou (reservation required), or a casual dinner at Bon.",
+        "imageQuery": "Sanpou Nishimuraya Honten Kinosaki Onsen"
       },
       {
-        "name": "Private hot-spring bath",
+        "name": "Private onsen · optional",
         "at": "9:00 pm",
         "type": "see",
         "where": "",
-        "note": "Optional evening stop; confirm availability and current pricing."
+        "note": "Check the accommodation’s private-bath availability. No reservation is shown in the public plan.",
+        "private": true
       }
     ]
   },
@@ -71,7 +81,8 @@ export const itinerary = [
         "at": "7:00 am",
         "where": "",
         "type": "food",
-        "note": "Start with a leisurely breakfast."
+        "note": "Start with a leisurely breakfast.",
+        "private": true
       },
       {
         "name": "Motoyu – Natural hot spring source",
@@ -263,11 +274,12 @@ export const itinerary = [
         "note": ""
       },
       {
-        "name": "Ichino-yu bathhouse",
+        "name": "Ichino-yu public bath",
         "at": "9:00 pm",
         "where": "Ichino-yu, Kinosaki Onsen",
         "type": "see",
-        "note": "Optional private-family-bath entry from the overview; confirm availability."
+        "note": "The private family bath is suspended. The public bath normally closes at 23:00 JST on Mondays, last admission 22:30.",
+        "source": "https://kinosaki-spa.gr.jp/about/spa/"
       }
     ]
   },
@@ -284,14 +296,16 @@ export const itinerary = [
         "at": "9:00 am",
         "type": "see",
         "where": "Kannabe Highlands, Toyooka",
-        "note": "Listed in the overview. The sheet gives no stops or transport details."
+        "note": "Up Kannabe and Oku Kannabe postponed their planned 19 December slope openings; Manba lists 26 December as provisional. Check latest slope status if going for snow. This is not a closure of the whole highland.",
+        "source": "https://toyooka-tourism.com/news/33501/"
       },
       {
         "name": "Revisit the Kinosaki town loop",
         "at": "Optional",
         "type": "see",
         "where": "Kinosaki Onsen",
-        "note": "Use 21 Dec for the ropeway, baths, shops and food ideas in the duplicated tab."
+        "note": "The Straw Craft Museum is an indoor fallback (10:00–16:00 JST, last entry 15:30). See 21 Dec for the detailed town loop.",
+        "source": "https://visitkinosaki.com/things-to-do/straw-craft-museum/"
       }
     ]
   },

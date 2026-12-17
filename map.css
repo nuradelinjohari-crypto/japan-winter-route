@@ -1,3 +1,64 @@
 .geo-atlas{overflow:hidden}.geo-canvas{height:clamp(260px,47vw,475px);background:#e4e1d1;position:relative;isolation:isolate}.geo-fallback{padding:1.4rem;color:#4b463a}.geo-canvas.no-tiles:after{content:"Street tiles temporarily unavailable · pins still work";position:absolute;z-index:700;bottom:1.5rem;left:.8rem;padding:.3rem .5rem;background:#fff9e8;color:#332b20;font-size:.75rem;pointer-events:none}.geo-actions,.geo-selected,.geo-lists{padding:.8rem clamp(.65rem,3vw,1.25rem)}.geo-actions{display:flex;align-items:center;flex-wrap:wrap;gap:.5rem .95rem;border-block-end:1px solid #d6ccba;font-size:.8rem}.geo-actions button{border:1px solid #b9a98d;background:transparent;border-radius:3px;padding:.38rem .55rem;color:inherit;cursor:pointer}.geo-actions a,.geo-selected a,.geo-legs a{color:inherit;text-underline-offset:.15em}.geo-selected{background:#f1e7d5;border-bottom:1px solid #d6ccba;color:#453324}.geo-selected strong{margin:.15em .4em}.geo-selected small,.geo-popup small{display:block;margin:.18em 0}.geo-selected p{margin:.25em 0;font-size:.88rem}.geo-selected .txtbtn{margin-left:.9rem}.geo-number{display:inline-grid;width:1.45rem;height:1.45rem;place-items:center;border-radius:50%;background:#743f34;color:#fff;font-size:.75rem}.geo-lists{display:grid;grid-template-columns:1.2fr 1fr;gap:1.25rem}.geo-lists:has(.geo-stops:only-child){grid-template-columns:1fr}.geo-stops,.geo-legs ul{padding:0;margin:0;list-style:none}.geo-stops{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,175px),1fr));gap:.35rem;align-content:start}.geo-stop{display:grid;grid-template-columns:1.35rem 1fr;gap:.1rem .42rem;text-align:left;padding:.45rem .45rem;width:100%;height:100%;border:1px solid #d6ccba;background:transparent;color:inherit;border-radius:3px;cursor:pointer}.geo-stop span{grid-row:1/3;color:#814c35;font:700 .75rem system-ui,sans-serif;padding-top:.12em}.geo-stop strong,.geo-legs strong{font-size:.78rem}.geo-stop small,.geo-legs small{font-size:.71rem}.geo-stop small{grid-column:2}.geo-stop.geo-new{background:#fff5cf;color:#453324}.geo-stop[aria-pressed=true]{border-color:#8d4835;box-shadow:inset 0 0 0 1px #8d4835}.geo-legs h5{margin:0 0 .3rem}.geo-legs li{display:flex;justify-content:space-between;gap:.5rem;align-items:center;padding:.36rem 0;border-top:1px solid #d6ccba}.geo-legs small{display:block}.geo-legs a{white-space:nowrap;font-size:.72rem}.geo-pin{display:grid!important;place-items:center;border-radius:50%;background:#783c31;color:white;border:2px solid #fff6e3;box-shadow:0 1px 4px #30201477;font:700 .72rem system-ui,sans-serif}.geo-pin-new{background:#f6dc85;color:#432e15;border-color:#8d6030}.geo-popup strong{line-height:1.2}.geo-popup a{font-size:.8rem}.geo-canvas .leaflet-container{font-family:system-ui,sans-serif}@media(max-width:720px){.geo-lists{grid-template-columns:1fr}.geo-stop{min-height:43px}.geo-canvas{height:300px}}
 .geo-map-wrap{position:relative;isolation:isolate}
 .geo-layer{display:inline-flex;gap:.22rem}.geo-layer [aria-pressed=true]{background:#553329;color:#fff7e7;border-color:#553329}
+
+/* Map + timeline: one workspace, independently scrolling day plan. */
+.day-workspace{display:grid;gap:.4rem;color:#2e2119}
+.day-workspace .geo-atlas{margin:0;border-radius:10px;background:#f7ebd9}
+.day-workspace .atlas-head{min-height:42px;padding:.38rem .65rem;background:#f6ecd9}
+.day-workspace .atlas-head p{display:none}
+.day-workspace .atlas-head h4{font-size:clamp(.92rem,3vw,1.25rem);line-height:1.15;margin:0}
+.day-workspace .geo-canvas{height:clamp(245px,42vh,430px)}
+.geo-menu-button,.geo-drawer button{font:inherit;cursor:pointer}
+.geo-menu-button{flex:none;display:inline-flex;align-items:center;gap:.35rem;min-height:36px;padding:.25rem .57rem;border:1px solid #bda181;border-radius:5px;background:#fff8ea;color:#442e23;font-size:.78rem!important;white-space:nowrap}
+.geo-menu-button span{font-size:1rem}
+.geo-drawer{inset:0 0 0 auto;margin:0;width:min(94vw,440px);max-width:100vw;height:100dvh;max-height:100dvh;padding:0;background:#f8eedf;color:#35261e;border:0;border-left:1px solid #b1906b;box-shadow:-16px 0 44px #1a100d66;overscroll-behavior:contain}
+.geo-drawer::backdrop{background:#21140de0;background:#21140d85}
+.geo-drawer>header{display:flex;justify-content:space-between;align-items:center;padding:.6rem .9rem;border-bottom:1px solid #d7c5aa}
+.geo-drawer>header h4{margin:0}.geo-drawer>header button{color:#40291e;border:1px solid #c2ab8b;background:#fef5e4;border-radius:6px;min-width:42px;min-height:42px;font-size:1.35rem}
+.geo-drawer-nav{position:sticky;top:0;z-index:1;display:flex;gap:.4rem;padding:.55rem .8rem;background:#f8eedf;border-bottom:1px solid #d7c5aa}
+.geo-drawer-nav button{flex:1;min-height:42px;border:1px solid #c2ab8b;background:#fdf5e7;color:#442e23;border-radius:5px;font-size:.85rem}
+.geo-drawer-nav button[aria-pressed=true]{background:#694330;color:#fff9ee;border-color:#694330;font-weight:700}
+.geo-drawer [data-geo-panel]{padding:.35rem .7rem .8rem}
+.geo-drawer [hidden]{display:none!important}
+.geo-drawer .geo-lists{grid-template-columns:1fr;padding:.7rem .1rem}
+.geo-drawer .geo-selected{border-radius:5px}
+.geo-drawer .weather-badge{position:static;max-width:none;width:100%;padding:.65rem .8rem;box-shadow:none;margin:.35rem 0}
+.geo-drawer .geo-actions{padding:.4rem .15rem;border:0}
+.geo-popup button{display:block;min-height:30px;color:#442e23;font-size:.75rem}
+.timeline-pocket{border:1px solid #d7bd99;border-radius:10px;background:#f8efdf;color:#32251d;overflow:hidden;box-shadow:0 4px 14px #1c0d0733}
+.timeline-head{display:flex;align-items:center;justify-content:space-between;gap:.55rem;padding:.43rem .62rem;background:#eee0c9;border-bottom:1px solid #d8c1a1}
+.timeline-head h4{margin:0;color:#33241b;font-size:clamp(1rem,3vw,1.25rem);line-height:1.1}
+.timeline-head p{margin:.12rem 0 0;font-size:.70rem;color:#624b39;line-height:1.2}
+.timeline-head select{max-width:42%;min-height:35px;border:1px solid #b9a180;border-radius:6px;background:#fff9ee;color:#36281e;padding:.2rem .35rem;font:inherit;font-size:.78rem}
+.timeline-scroll{height:clamp(200px,34vh,390px);overflow-y:auto;overscroll-behavior-y:contain;scrollbar-gutter:stable;touch-action:pan-y;scroll-padding-top:4px}
+.timeline-scroll:focus-visible{outline:2px solid #81563b;outline-offset:-2px}
+.timeline-start,.timeline-footnote{margin:0;padding:.37rem .65rem;background:#f8efdf;font-size:.73rem;color:#624a39}
+.timeline-start span{color:#35251b;font-weight:650;margin-left:.3rem}
+.timeline-footnote{border-top:1px solid #dbc7a8;padding-block:.75rem}
+.timeline-pocket .events{display:block;margin:0;padding:0;list-style:none}
+.timeline-pocket .event{display:block;margin:0;padding:0;border:0;border-radius:0;border-top:1px solid #e3d1b4;box-shadow:none;background:#fff7e8;color:#37271e}
+.timeline-pocket .event.new-event{background:#fff1c2;box-shadow:inset 3px 0 #c38931}
+.timeline-pocket .event:focus{outline:2px solid #98673d;outline-offset:-2px}
+.timeline-entry>summary{display:grid;grid-template-columns:minmax(4.25rem,22%) minmax(0,1fr) 1rem;align-items:center;gap:.45rem;min-height:48px;padding:.37rem .55rem;cursor:pointer;list-style:none}
+.timeline-entry>summary::-webkit-details-marker{display:none}
+.timeline-entry>summary:focus-visible{outline:2px solid #81563b;outline-offset:-2px}
+.timeline-entry .clock{font-size:.74rem;font-weight:720;color:#67432d;line-height:1.2;white-space:normal;background:none;padding:0}
+.timeline-name{display:grid;gap:.05rem;min-width:0}
+.timeline-name strong{font-size:.88rem;line-height:1.16}.timeline-name small{font-size:.66rem;color:#6a513f}
+.timeline-caret{font-weight:800;color:#6b492f;text-align:center}.timeline-entry[open] .timeline-caret{transform:rotate(180deg)}
+.timeline-detail{display:grid;grid-template-columns:minmax(0,2fr) minmax(135px,1fr);gap:.7rem;padding:.1rem .65rem .75rem}
+.timeline-detail p{margin:.35em 0;font-size:.83rem;line-height:1.45}.timeline-detail a.pin{display:inline-block;margin:.12rem .5rem .2rem 0}
+.timeline-detail .event-photo{width:100%;margin:0;min-width:0}.timeline-detail .event-photo figcaption{font-size:.64rem}
+.timeline-detail .ticket{margin:.18rem 0}
+@media(max-width:700px){
+ #days{scroll-margin-top:8px}
+ .day-workspace .geo-canvas{height:clamp(155px,36svh,345px)}
+ .timeline-scroll{height:clamp(158px,31svh,325px)}
+ .timeline-detail{grid-template-columns:1fr}
+ .timeline-detail .event-photo{max-width:200px}
+}
+@media(max-width:700px) and (max-height:700px){
+ .day-workspace .geo-canvas{height:clamp(140px,33svh,245px)}
+ .timeline-scroll{height:clamp(138px,29svh,230px)}
+}

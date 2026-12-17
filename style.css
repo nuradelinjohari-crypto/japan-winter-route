@@ -184,3 +184,25 @@ footer{background:transparent;color:#ebd3b0;border:0;text-shadow:0 1px 8px #100a
  .sec-head p{white-space:normal;text-align:right}
 }
 @media(prefers-reduced-motion:reduce){.evening-crane{transform:translateY(-48%)}}
+
+/* Warm glass over one continuous photo. The map retains its own legibility. */
+body::before{
+ inset:-7px;
+ background-image:linear-gradient(100deg,#160d0ad9 8%,#30201876 57%,#1a0f0bd4),url("media/guide/ryokan-photo.jpg"),url("media/ryokan-hallway.svg");
+ background-position:center,center 53%,center;
+ background-size:cover,cover,cover;
+ background-repeat:no-repeat;
+ filter:blur(3px) saturate(.86);
+}
+.hero-grid{outline:none;box-shadow:none}
+.hero .intro,.hero .frontispiece{background:#fff1d8df;box-shadow:0 12px 34px #10080763}
+.hero .frontispiece figcaption{background:#2c211aeb}
+.plan{background:none;border:0;box-shadow:none}
+.sec-head{color:#fff0d6;text-shadow:0 1px 7px #0e0805}
+.sec-head p,.sec-head a,.bottom a{color:#fff0d6}
+.bottom a{text-shadow:0 1px 7px #0e0805}
+.rail{border-color:#edd4a262;background:#35241b70}
+.rail a{background:#fff0d6db}.rail a:hover{background:#fff0d6f4}
+.rail a[aria-current=date]{background:#493224e8}
+.day-head{background:#fff1dbeb;box-shadow:0 10px 26px #10080769}
+.hallway-credit{font:10px/1.6 var(--mono);padding-bottom:12px;color:#f3d7af}

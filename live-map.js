@@ -36,7 +36,7 @@ function addContextStops(stops,dayItems){
 export function mapView(d,m,items,transits){
  const stops=addContextStops(m.stops,items);
  return {
-  day:d.day, dayData:d, caption:m.caption, fallback:center[d.day], routePlan:m.alternative?null:m.links,
+  day:d.day, dayData:d, items, caption:m.caption, fallback:center[d.day], routePlan:m.alternative?null:m.links,
   stops:stops.map((x,i)=>{
    const a=items[x.event]||{};
    const locKey=[x.query,x.where,x.label].find(k=>byKey(k));
@@ -96,7 +96,11 @@ function showStop(root,v,i,pan){
   ${s.source?.startsWith('https://')?ext(s.source,'Pin source'):''}
   ${Number.isInteger(s.event)?`<button class="txtbtn" data-jump="${s.event}" type="button">Itinerary details ↓</button>`:''}</div>`;
  const p=markers.get(i);
- if(p&&instance&&pan){if(!instance.getBounds().contains(s.point))instance.setView(s.point,15,{animate:false});p.openPopup();}
+ for(const index of markers.keys())markers.get(index)?.getElement()?.classList.toggle('geo-pin-active',index===i);
+ if(p&&instance&&pan){
+  if(!instance.getBounds().pad(-.12).contains(s.point))instance.setView(s.point,Math.max(instance.getZoom(),14),{animate:false});
+  p.openPopup();
+ }
 }
 export function mountMap(root,v,allViews){
  if(!root)return;
@@ -113,7 +117,24 @@ export function mountMap(root,v,allViews){
  const closeDrawer=()=>{if(drawer?.open)drawer.close();};
  drawer?.addEventListener('close',()=>menu?.focus({preventScroll:true}));
  drawer?.addEventListener('click',ev=>{if(ev.target===drawer)closeDrawer();});
- let selectLayer;
+ let selectLayer,ready=false,pending;
+ function selectEntry(index){
+  if(!Number.isInteger(index))return;
+  const entry=v.items[index];
+  if(!entry)return;
+  root.dataset.selectedEvent=String(index);
+  if(!ready){pending=index;return;}
+  const identity=(name='')=>name.trim().toLowerCase();
+  const exact=v.stops.filter(s=>s.point&&s.event===index);
+  const byWhere=entry.where&&!entry.private?v.stops.filter(s=>s.point&&[s.query,s.where].some(name=>name&&identity(name)===identity(entry.where))):[];
+  const s=exact.find(p=>p.point[1]>120)||exact[0]||byWhere[0];
+  if(s){root.dataset.selectedPin=String(s.i);showStop(root,v,s.i,true);return;}
+  delete root.dataset.selectedPin;
+  instance?.closePopup();
+  for(const marker of markers.values())marker.getElement()?.classList.remove('geo-pin-active');
+  root.querySelectorAll('[data-geo-stop]').forEach(b=>b.setAttribute('aria-pressed','false'));
+ }
+ root.addEventListener('trip:select-entry',event=>selectEntry(event.detail));
  weather?.destroy();
  weather=mountWeather(root,v.dayData);
  const localWeather=weather;
@@ -172,15 +193,16 @@ export function mountMap(root,v,allViews){
   for(const s of pts){
    const pop=`<div class="geo-popup"><strong>${esc(s.label)}</strong><small>${esc(s.at)}</small>${ext(place(s.query,s.point),'Google Maps')}${Number.isInteger(s.event)?`<button class="txtbtn" data-pin-jump="${s.event}" type="button">See in day plan ↓</button>`:''}</div>`;
    const icon=L.divIcon({className:'geo-pin'+(s.isNew?' geo-pin-new':''),html:`<span>${pin(s.i)}</span>`,iconSize:[27,27],iconAnchor:[13,13],popupAnchor:[0,-10]});
-   const marker=L.marker(s.point,{icon,alt:s.label,title:s.label,keyboard:true,riseOnHover:true}).bindPopup(pop).on('click',()=>showStop(root,v,s.i,false)).on('popupopen',event=>{
+   const marker=L.marker(s.point,{icon,alt:s.label,title:s.label,keyboard:true,riseOnHover:true}).bindPopup(pop).on('click',()=>{delete root.dataset.selectedPin;delete root.dataset.selectedEvent;showStop(root,v,s.i,false);}).on('popupopen',event=>{
     const b=event.popup.getElement()?.querySelector('[data-pin-jump]');
-    if(b)b.addEventListener('click',()=>root.dispatchEvent(new CustomEvent('trip:show-entry',{bubbles:true,detail:s.event})),{once:true});
+    if(b)b.onclick=()=>root.dispatchEvent(new CustomEvent('trip:show-entry',{bubbles:true,detail:Number(root.dataset.selectedPin)===s.i?Number(root.dataset.selectedEvent):s.event}));
    }).addTo(instance);
    markers.set(s.i,marker);
   }
   allBounds=L.latLngBounds(pts.map(s=>s.point));
   localBounds=L.latLngBounds((regional.length?regional:pts).map(s=>s.point));
   fit(localBounds);
+  ready=true;if(pending!=null)selectEntry(pending);
   stylingObserver=new ResizeObserver(()=>instance?.invalidateSize({pan:false}));
   stylingObserver.observe(canvas);
  }).catch(()=>{if(canvas.isConnected)canvas.innerHTML='<div class="geo-fallback">Street map unavailable. The stop list and Google Maps directions still work.</div>';});

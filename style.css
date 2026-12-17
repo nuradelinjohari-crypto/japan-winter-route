@@ -43,3 +43,10 @@ body{background:var(--bg);background-image:repeating-linear-gradient(11deg,rgba(
  .schedule-head{align-items:baseline}.schedule-head h4{font-size:23px}.schedule-head p{max-width:44%;font-size:9px}
  .event{grid-template-columns:29% 1fr}.event-copy{padding:9px 8px}.event h4{font-size:18px}.event p{font-size:13px}.event-photo figcaption{font-size:9px;padding:4px}.ticket{padding:6px 7px}.ticket-endpoints{gap:3px 8px}.event-meta .clock{font-size:10px}
 }
+
+/* A small yellow itinerary tab for any new suggestion. */
+.event.new-event{background:#fff5cf;border-color:#d9b951;box-shadow:inset 4px 0 #bc8c26}
+.new-label,.new-key{color:#50380d}
+.new-label{display:inline-block;padding:.18em .55em;background:#f6dc85;border:1px solid #d9b951;border-radius:4px;font-size:.7rem;font-weight:700;letter-spacing:.035em}
+.new-key{display:flex;align-items:center;gap:.5rem;margin:.6rem 0;font-size:.85rem}
+.new-key span{width:.75rem;height:.75rem;background:#f6dc85;border:1px solid #ad7e22;border-radius:2px}

@@ -15,6 +15,29 @@ const filters=['all',...Object.keys(kinds)];
 let filter='all';
 let day=20;
 let selectedStop=-1;
+let additions=[];
+let lastFeed='';
+const safeURL=value=>{
+ try {const u=new URL(value);return u.protocol==='https:'&&!u.username&&!u.password ? u.href : '';} catch {return '';}
+};
+function dayItems(d){
+ const key='2026-12-'+d.day;
+ return d.items.concat(additions.filter(x=>x.date===key&&typeof x.title==='string'&&x.title.trim()).map(x=>({
+  name:x.title,at:typeof x.at==='string'?x.at:'Optional',type:Object.hasOwn(kinds,x.type)?x.type:'see',
+  where:typeof x.where==='string'?x.where:'',note:typeof x.note==='string'?x.note:'',
+  source:safeURL(x.url),isNew:true
+ })));
+}
+async function refreshAdditions(){
+ const feeds=await Promise.all(['food-additions.json','live-additions.json'].map(async file=>{
+  try {const r=await fetch('./'+file,{cache:'no-cache'}); if(!r.ok) return null;const data=await r.json();return Array.isArray(data)?data.filter(x=>x&&typeof x==='object').slice(0,500):null;} catch{return null;}
+ }));
+ if(feeds.some(x=>x===null)) return;
+ const next=JSON.stringify(feeds);
+ if(next===lastFeed)return;
+ lastFeed=next;additions=feeds.flat();render();
+}
+
 const cardID=i=>'activity-'+i;
 const pickDay=()=>itinerary.find(x=>x.day===Number(location.hash.match(/^#dec-(\d{2})$/)?.[1]))||itinerary[0];
 
@@ -66,25 +89,28 @@ function imageTile(x,i,d,t){
 }
 
 function event(x,i,d){
- const t=transit[d.day]?.[i];
+ const t=x.isNew?null:transit[d.day]?.[i];
  const url=x.where&&!x.where.includes('→')&&!x.private?mapURL(x.where+(d.city==='Kinosaki Onsen'?', Kinosaki Onsen, Japan':'')):null;
- return `<li class="event ${t?'transport':''}" id="${cardID(i)}" tabindex="-1">
- ${imageTile(x,i,d,t)}<div class="event-copy"><div class="event-meta"><span class="kind ${e(x.type)}">${kinds[x.type]}</span>${!t?`<span class="clock">${e(x.at||'Flexible')}${/\d|option/.test(x.at||'')?' JST':''}</span>`:''}</div>
+ return `<li class="event ${t?'transport':''} ${x.isNew?'new-event':''}" id="${cardID(i)}" tabindex="-1">
+ ${imageTile(x,i,d,t)}<div class="event-copy"><div class="event-meta"><span class="kind ${e(x.type)}">${kinds[x.type]}</span>${x.isNew?'<span class="new-label">New addition</span>':''}${!t?`<span class="clock">${e(x.at||'Flexible')}${/\d/.test(x.at||'')?' JST':''}</span>`:''}</div>
  <h4>${e(x.name)}</h4>${t?ticket(t):''}${x.note?`<p>${e(x.note)}</p>`:''}
  ${url?renderLink(url,x.where,'pin'):''}
- ${x.source?renderLink(x.source,'Official status','pin official'):''}
+ ${x.source?renderLink(x.source,x.isNew?'Place details':'Official status','pin official'):''}
  </div></li>`;
 }
 function render(){
  const d=pickDay(); day=d.day;
  const j=itinerary.indexOf(d);
  const m=maps[d.day];
- const things=d.items.map((x,i)=>({x,i})).filter(({x})=>filter==='all'||x.type===filter);
+ const items=dayItems(d);
+ const things=items.map((x,i)=>({x,i})).filter(({x})=>filter==='all'||x.type===filter);
  const jump=(x)=>x ? `<a href="#dec-${x.day}">${x.day<day?'←':'→'} ${x.day} Dec</a>`:'<span></span>';
  $('#days').innerHTML=itinerary.map(x=>`<a href="#dec-${x.day}" ${x.day===day?'aria-current="date"':''} aria-label="${x.weekday} ${x.day} December, ${e(x.city)}"><span>${e(x.weekday)}</span><b>${x.day}</b><small>Dec</small></a>`).join('');
  $('#dayView').innerHTML=`${atlas(d,m)}${banner(d,m)}
  <div class="schedule-head"><h4>The day’s stops</h4><p>JST: Japan · SGT: Singapore<br>Transport times come from the trip plan. Check tickets for changes.</p></div>
- ${d.items.length?`<div class="controls" aria-label="Filter activities">${filters.filter(k=>k==='all'||d.items.some(x=>x.type===k)).map(k=>`<button type="button" data-filter="${k}" aria-pressed="${k===filter}">${kinds[k]||'All'}</button>`).join('')}</div>`:''}
+
+ ${items.some(x=>x.isNew)?`<p class="new-key"><span aria-hidden="true"></span><button class="txtbtn" type="button" data-jump="${d.items.length}">New stops ↓</button> · Optional additions</p>`:''}
+ ${items.length?`<div class="controls" aria-label="Filter activities">${filters.filter(k=>k==='all'||items.some(x=>x.type===k)).map(k=>`<button type="button" data-filter="${k}" aria-pressed="${k===filter}">${kinds[k]||'All'}</button>`).join('')}</div>`:''}
  <div aria-live="polite">${things.length?`<ol class="events">${things.map(({x,i})=>event(x,i,d)).join('')}</ol>`:'<p class="empty">Nothing scheduled here in the source itinerary.</p>'}</div>
  <div class="bottom">${jump(itinerary[j-1])}${jump(itinerary[j+1])}</div>`;
 }
@@ -110,3 +136,7 @@ $('#dayView').addEventListener('click',event=>{
 window.addEventListener('hashchange',()=>{const next=pickDay();if(next.day!==day){filter='all';selectedStop=-1;render();}if(/^#dec-\d+$/.test(location.hash))$('#itinerary').scrollIntoView({block:'start',behavior:'instant'});});
 render();
 if(/^#dec-\d+$/.test(location.hash))requestAnimationFrame(()=>$('#itinerary').scrollIntoView({block:'start'}));
+
+refreshAdditions();
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshAdditions();});
+setInterval(()=>{if(!document.hidden)refreshAdditions();},60000);

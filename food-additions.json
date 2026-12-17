@@ -1,0 +1,65 @@
+[
+  {
+    "date": "2026-12-21",
+    "title": "Motosue · rich tamago bread",
+    "where": "Motosue Kinosaki Sohonke, 97 Yushima",
+    "note": "Near the station. Go earlier if this is the one you most want; the shop can close when it sells out. The Hyogo tourism guide lists the rich version at ¥840, above the older reel price.",
+    "url": "https://www.hyogo-tourism.jp/world/review/detail_852.html",
+    "at": "Optional",
+    "type": "food"
+  },
+  {
+    "date": "2026-12-21",
+    "title": "Terakoya Honpo · rice-cracker skewers",
+    "where": "Terakoya Honpo Kinosaki, 677 Yushima",
+    "note": "Try the soft grilled okaki. Ask whether the crab-and-mayo version from the reel is available and what is in the seasoning.",
+    "url": "https://www.telacoya.co.jp/company/shop-a/",
+    "at": "Optional",
+    "type": "food"
+  },
+  {
+    "date": "2026-12-21",
+    "title": "Korayaki · grilled crab shell",
+    "where": "名代こうら焼, Kinosaki Onsen",
+    "note": "A takeaway crab stop by the station. Ask whether the torched crab-and-cheese version is on the menu that day.",
+    "url": "https://visitkinosaki.com/dining-area/kinosaki-onsen/page/4/",
+    "at": "Optional",
+    "type": "food"
+  },
+  {
+    "date": "2026-12-21",
+    "title": "Matsugami · cook a hot-spring egg",
+    "where": "Tamagomushiba Matsugami, 251 Yushima",
+    "note": "Alternative to the onsen egg already on this day’s plan. The reel also mentions a Tajima beef black croquette; availability and halal status were not verified.",
+    "url": "https://kinosaki-spa.gr.jp/directory/tamagomushiba/",
+    "at": "Optional",
+    "type": "food"
+  },
+  {
+    "date": "2026-12-21",
+    "title": "Hakkou Anka Ukawa · kinako doughnut",
+    "where": "Hakkou Anka Ukawa, Kinosaki Onsen",
+    "note": "Roasted soybean flour doughnut. Ask about the sweet bean filling and ingredients at the counter.",
+    "url": "https://visitkinosaki.com/dining-area/kinosaki-onsen/page/4/",
+    "at": "Optional",
+    "type": "food"
+  },
+  {
+    "date": "2026-12-21",
+    "title": "Kinosaki Tokiwa Garden · coffee milk",
+    "where": "Kinosaki Tokiwa Garden, Kinosaki Onsen",
+    "note": "A café stop after the onsen walk. Check whether the coffee milk from the reel is still on the menu.",
+    "url": "https://visitkinosaki.com/dining/kinosaki-tokiwa-garden/",
+    "at": "Optional",
+    "type": "food"
+  },
+  {
+    "date": "2026-12-26",
+    "title": "Wagyu Hamburger · Dōtonbori Higashidōri",
+    "where": "Wagyu Hamburger, 1F 1-3-24 Dotonbori, Osaka",
+    "note": "Optional dinner after arriving at Namba. Likely match for the reel, not the nearby GYUMON branch. Listed as serving halal wagyu; check with staff for exact menu and holiday hours.",
+    "url": "https://halalmap.org/en/places/halal-restaurants/japan/osaka/wagyu-hamburger",
+    "at": "Evening option",
+    "type": "food"
+  }
+]

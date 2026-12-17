@@ -3,6 +3,7 @@ A static, mobile-first itinerary for 20–28 December 2026. No dependencies, acc
 
 ## Edit
 - `itinerary.js`: dates, public stops, rough travel windows, notes and categories (`travel`, `food`, `see`, `shop`). Add or edit an entry here. Keep dates 20–28 for the current `#dec-XX` URL scheme.
+- `food-additions.json` and `live-additions.json`: additional public entries, highlighted in yellow, without shifting fixed transport indices. Each record takes `date` (YYYY-MM-DD), `title`, optional HTTPS `url`, `note`, `where`, `at` and `type`. The site refreshes these feeds on load, return to tab, and once a minute while visible. The private Telegram runner owns only `live-additions.json`.
 - `index.html`: lead illustration, route links and copy.
 - `style.css`: responsive layout and colour.
 - `app.js`: day navigation, pins, filters and image cards.

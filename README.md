@@ -1,9 +1,9 @@
 # Winter in Kansai
-A static, mobile-first itinerary for 20–28 December 2026. The site uses locally bundled Leaflet, OpenStreetMap tiles and Open-Meteo forecasts. Viewers need no account or API key. Google Maps navigation opens separately.
+A static, mobile-first itinerary for 20–28 December 2026. The site uses locally bundled Leaflet, English OpenStreetMap Japan tiles and GSI satellite imagery and Open-Meteo forecasts. Viewers need no account or API key. Google Maps navigation opens separately.
 
 ## Edit
 - `itinerary.js`: dates, public stops, rough travel windows, notes and categories (`travel`, `food`, `see`, `shop`). Add or edit an entry here. Keep dates 20–28 for the current `#dec-XX` URL scheme.
-- `food-additions.json` and `live-additions.json`: additional public entries, highlighted in yellow, without shifting fixed transport indices. Each record takes `date` (YYYY-MM-DD), `title`, optional HTTPS `url`, `note`, `where`, `at` and `type`. The site refreshes these feeds on load, return to tab, and once a minute while visible. The private Telegram runner owns only `live-additions.json`.
+- `food-additions.json`, `trip-suggestions.json` and `live-additions.json`: additional public entries, highlighted in yellow, without shifting fixed transport indices. Each record takes `date` (YYYY-MM-DD), `title`, optional HTTPS `url`, `note`, `where`, `at` and `type`. The site refreshes these feeds on load, return to tab, and once a minute while visible. The private Telegram runner owns only `live-additions.json`.
 - `index.html`: lead illustration, route links and copy.
 - `style.css`: responsive layout and colour.
 - `app.js`: day navigation, pins, filters and image cards.
@@ -16,4 +16,4 @@ Run `python3 -m http.server 8019` from the root and open http://localhost:8019.
 GitHub Pages serves `main` from the repository root. Commit only reviewed public content.
 
 ## Public data
-The source itinerary intentionally isn't linked or committed. Do not add personal addresses, lodging details, booking codes, seat details, booking references, seats, guest information or documents. The site is public even though it asks search engines not to index it. 22 December has two conflicting source entries and is marked tentative; dates with no activities remain open.
+The source itinerary intentionally isn't linked or committed. Do not add personal addresses, lodging details, booking codes, seat details, booking references, seats, guest information or documents. The site is public even though it asks search engines not to index it. 22 December has two conflicting source entries and is marked tentative; Added plans use suggested Japan-local times separate from the source sheet and do not alter confirmed transport.

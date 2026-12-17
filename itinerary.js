@@ -1,0 +1,397 @@
+export const itinerary = [
+  {
+    "day": 20,
+    "weekday": "Sun",
+    "city": "Kinosaki Onsen",
+    "title": "Into the hot-spring town",
+    "tag": "Singapore → Kansai → Kinosaki",
+    "summary": "From Kansai Airport, change trains at Shin-Osaka, then follow the canal into town.",
+    "items": [
+      {
+        "name": "Fly to Kansai",
+        "at": "Early morning",
+        "type": "travel",
+        "where": "Changi → Kansai",
+        "note": "Arrival in Japan is in the morning. Use the private itinerary for boarding details."
+      },
+      {
+        "name": "HARUKA to Shin-Osaka",
+        "at": "Midday",
+        "type": "travel",
+        "where": "Kansai International Airport",
+        "note": "Change at Shin-Osaka for the Kounotori limited express."
+      },
+      {
+        "name": "Kounotori to Kinosaki Onsen",
+        "at": "Afternoon",
+        "type": "travel",
+        "where": "Kinosaki Onsen Station",
+        "note": "On arrival, check the local accommodation shuttle."
+      },
+      {
+        "name": "Kiyamachi Street",
+        "at": "5:40 pm",
+        "type": "see",
+        "where": "Kiyamachi Street, Kinosaki",
+        "note": "Wooden storefronts, small shops and confectionery."
+      },
+      {
+        "name": "Willow Street & the Otani River",
+        "at": "",
+        "type": "see",
+        "where": "Otani River, Kinosaki Onsen",
+        "note": "An evening stroll and photo stop."
+      },
+      {
+        "name": "Dinner in Kinosaki",
+        "at": "6:30 pm",
+        "type": "food",
+        "where": "Sanpou Nishimuraya, Kinosaki",
+        "note": "Two options in the sheet: Matsuba crab at Sanpou (reservation required), or a casual dinner at Bon."
+      },
+      {
+        "name": "Private hot-spring bath",
+        "at": "9:00 pm",
+        "type": "see",
+        "where": "",
+        "note": "Optional evening stop; confirm availability and current pricing."
+      }
+    ]
+  },
+  {
+    "day": 21,
+    "weekday": "Mon",
+    "city": "Kinosaki Onsen",
+    "title": "Steam, straw & snow crab",
+    "tag": "Kinosaki on foot",
+    "summary": "A town loop from the hot-spring source and ropeway to straw craft, local sweets and the canal after dark.",
+    "items": [
+      {
+        "name": "Breakfast",
+        "at": "7:00 am",
+        "where": "",
+        "type": "food",
+        "note": "Start with a leisurely breakfast."
+      },
+      {
+        "name": "Motoyu – Natural hot spring source",
+        "at": "9:00 am",
+        "where": "Yakushi Park",
+        "type": "see",
+        "note": "Explore Yakushi Park and the Motoyu natural hot spring source"
+      },
+      {
+        "name": "Onsen Tamago – Cook your own hot spring egg",
+        "at": "9:30 am",
+        "where": "Yakushi Park",
+        "type": "see",
+        "note": "Purchase eggs from Gelato Café Chaya and cook them in natural hot spring water"
+      },
+      {
+        "name": "Yakushi Ashiyu – Free hot spring footbath",
+        "at": "9:35 am",
+        "where": "Yakushi Park",
+        "type": "see",
+        "note": "Enjoy the complimentary Yakushi Ashiyu hot spring footbath while waiting for the eggs to cook"
+      },
+      {
+        "name": "Onsen Tamago – Cook your own hot spring egg",
+        "at": "9:50 am",
+        "where": "Yakushi Park",
+        "type": "see",
+        "note": "Enjoy freshly cooked onsen tamago"
+      },
+      {
+        "name": "Yakushido Temple",
+        "at": "10:00 am",
+        "where": "Yakushido Temple",
+        "type": "see",
+        "note": "Visit Yakushido Temple and take photographs"
+      },
+      {
+        "name": "Ropeway to Mount Daishi",
+        "at": "10:30 am",
+        "where": "Kinosaki Onsen Ropeway",
+        "type": "see",
+        "note": "Take the Kinosaki Ropeway up Mount Daishi"
+      },
+      {
+        "name": "Coffee and Japanese sweets at Miharashi Terrace Café",
+        "at": "10:45 am",
+        "where": "Mirashi Terrace Cafe",
+        "type": "food",
+        "note": "Enjoy coffee at Miharashi Terrace Café"
+      },
+      {
+        "name": "Return to Town",
+        "at": "11:15 am",
+        "where": "Kinosaki Onsen",
+        "type": "shop",
+        "note": "Explore Kiyamachi Koji. A charming little shopping complex with traditional wooden storefronts, independent shops and local speciality products.\nLook out for Japanese handicrafts, accessories, souvenirs and local snacks."
+      },
+      {
+        "name": "PARADI – French pastries and coffee",
+        "at": "11:30 am",
+        "where": "paradi",
+        "type": "food",
+        "note": "Enjoy French pastries at PARADI"
+      },
+      {
+        "name": "Crab lunch at Yamayoshi",
+        "at": "12:30 pm",
+        "where": "Yamayoshi",
+        "type": "food",
+        "note": ""
+      },
+      {
+        "name": "Kinosaki Straw Craft Museum",
+        "at": "",
+        "where": "",
+        "type": "see",
+        "note": "Hands-on workshop and create your own souvenir"
+      },
+      {
+        "name": "KAMI Straw Craft",
+        "at": "",
+        "where": "",
+        "type": "see",
+        "note": "Browse beautifully crafted items featuring traditional straw inlay techniques with contemporary designs. Look out for decorative boxes, accessories, card holders and unique gifts."
+      },
+      {
+        "name": "Look for Genbudo Japanese rice crackers",
+        "at": "",
+        "where": "",
+        "type": "shop",
+        "note": "Look out for traditional Japanese okaki rice crackers in different flavours.\nThese make excellent edible souvenirs. Check the seasonings for mirin and other unsuitable ingredients."
+      },
+      {
+        "name": "Kiyamachi Square and Hibuse Kabe",
+        "at": "",
+        "where": "",
+        "type": "see",
+        "note": "A peaceful little square with benches, a reading corner, sculptures and an artistic wall commemorating the town's recovery from the 1925 earthquake.\nLook out for three small hidden sculptures inspired by Japanese novelist Shiga Naoya's work."
+      },
+      {
+        "name": "Mandara-yu Onsen",
+        "at": "",
+        "where": "",
+        "type": "see",
+        "note": "A historic bathhouse at the far end of Kiyamachi Street, featuring distinctive traditional architecture.\nWorth stopping for photographs."
+      },
+      {
+        "name": "Kinosaki Burger Restaurant",
+        "at": "2:00 pm",
+        "where": "Kinosaki Burger",
+        "type": "food",
+        "note": "(last dine-in 3:30 PM, last takeout 3:45 PM)"
+      },
+      {
+        "name": "Shopping along Ekidori (Station Street)",
+        "at": "2:30 pm",
+        "where": "Ekidori (Station Street)",
+        "type": "shop",
+        "note": "Explore the main shopping street leading towards Kinosaki Onsen Station.\nLook out for local confectionery, crab rice crackers, Japanese ceramics, handbags, traditional accessories and regional food products."
+      },
+      {
+        "name": "Coffee and cakes at OKU",
+        "at": "3:30 pm",
+        "where": "OKU Kinosakionsen Cafe",
+        "type": "food",
+        "note": "Enjoy specialty coffee and a relaxing break.\nWhat to try: Cappuccino, matcha latte, Japanese custard pudding or cake."
+      },
+      {
+        "name": "CREEZAN Bag Café",
+        "at": "3:45 pm",
+        "where": "CREEZAN Bag & Cafe & Bar",
+        "type": "shop",
+        "note": ""
+      },
+      {
+        "name": "Explore Yunosato Street and local boutiques",
+        "at": "4:00 pm",
+        "where": "",
+        "type": "shop",
+        "note": "Traditional shops, desserts and local eateries"
+      },
+      {
+        "name": "Sweet potato desserts and footbath at Kinosaki Ashiyu Café",
+        "at": "5 pm option",
+        "where": "Kinosaki Ashiyu Cafe",
+        "type": "food",
+        "note": "Enjoy another relaxing hot spring footbath, this time accompanied by sweet treats.\nWhat to try: Roasted Japanese sweet potato, sweet potato desserts and ice cream."
+      },
+      {
+        "name": "Yuagari Vanilla",
+        "at": "5 pm option",
+        "where": "Yuagari Vanilla",
+        "type": "food",
+        "note": "Japanese ice cream, colourful soda floats and beautifully presented parfaits."
+      },
+      {
+        "name": "Katashima Seikodo",
+        "at": "5 pm option",
+        "where": "Katashima Seikodo",
+        "type": "food",
+        "note": "Beautifully presented cakes and French-inspired pastries made with gluten-free ingredients."
+      },
+      {
+        "name": "Kinosaki Sweets",
+        "at": "5 pm option",
+        "where": "Kinosaki Sweets",
+        "type": "shop",
+        "note": "Local rice-flour cakes, baked confectionery and sweet souvenirs to bring home to Singapore."
+      },
+      {
+        "name": "Matsuba snow crab dinner",
+        "at": "6:30 pm",
+        "where": "Bon",
+        "type": "food",
+        "note": "Matsuba snow crab dinner, Casual Japanese seafood dining"
+      },
+      {
+        "name": "Stroll along Willow Street and Otani River",
+        "at": "8:00 pm",
+        "where": "Willow Street kinosaki-onsen",
+        "type": "see",
+        "note": ""
+      },
+      {
+        "name": "Evening souvenir shopping",
+        "at": "8:45 pm",
+        "where": "Kinosaki Onsen",
+        "type": "shop",
+        "note": ""
+      },
+      {
+        "name": "Ichino-yu bathhouse",
+        "at": "9:00 pm",
+        "where": "Ichino-yu, Kinosaki Onsen",
+        "type": "see",
+        "note": "Optional private-family-bath entry from the overview; confirm availability."
+      }
+    ]
+  },
+  {
+    "day": 22,
+    "weekday": "Tue",
+    "city": "Kinosaki Onsen",
+    "title": "An open day in the hills",
+    "tag": "Kannabe or Kinosaki",
+    "summary": "The overview suggests Kannabe. The detailed tab repeats the previous day’s Kinosaki route, so treat that as a fallback, not a second confirmed plan.",
+    "items": [
+      {
+        "name": "Explore the Kannabe area",
+        "at": "9:00 am",
+        "type": "see",
+        "where": "Kannabe Highlands, Toyooka",
+        "note": "Listed in the overview. The sheet gives no stops or transport details."
+      },
+      {
+        "name": "Revisit the Kinosaki town loop",
+        "at": "Optional",
+        "type": "see",
+        "where": "Kinosaki Onsen",
+        "note": "Use 21 Dec for the ropeway, baths, shops and food ideas in the duplicated tab."
+      }
+    ]
+  },
+  {
+    "day": 23,
+    "weekday": "Wed",
+    "city": "Kobe",
+    "title": "From the hills to Kobe",
+    "tag": "Kinosaki → Sannomiya",
+    "summary": "An afternoon train to Sannomiya, then time to settle into Kobe.",
+    "items": [
+      {
+        "name": "Train to Kobe",
+        "at": "Afternoon",
+        "type": "travel",
+        "where": "Kinosaki Onsen Station → Sannomiya",
+        "note": "Private travel details are kept in the source itinerary."
+      },
+      {
+        "name": "Arrive in Sannomiya",
+        "at": "Late afternoon",
+        "type": "travel",
+        "where": "Sannomiya Station, Kobe",
+        "note": "Continue locally by taxi."
+      }
+    ]
+  },
+  {
+    "day": 24,
+    "weekday": "Thu",
+    "city": "Kobe",
+    "title": "Kobe, at your own pace",
+    "tag": "Open day",
+    "summary": "No activities are listed in the sheet for this date.",
+    "items": []
+  },
+  {
+    "day": 25,
+    "weekday": "Fri",
+    "city": "Kobe",
+    "title": "Christmas Day in Kobe",
+    "tag": "Open day",
+    "summary": "No activities are listed in the sheet for this date.",
+    "items": []
+  },
+  {
+    "day": 26,
+    "weekday": "Sat",
+    "city": "Osaka",
+    "title": "Across the bay to Osaka",
+    "tag": "Kobe → Osaka-Namba",
+    "summary": "The Hanshin Rapid Express links Kobe-Sannomiya and Osaka-Namba.",
+    "items": [
+      {
+        "name": "Hanshin Rapid Express",
+        "at": "Midday",
+        "type": "travel",
+        "where": "Hanshin Kobe-Sannomiya Station",
+        "note": "The sheet estimates 40–45 minutes to Osaka-Namba and suggests using ICOCA. Verify before travel."
+      },
+      {
+        "name": "Arrive in Osaka",
+        "at": "Afternoon",
+        "type": "travel",
+        "where": "Osaka-Namba Station",
+        "note": "No separate afternoon activities are listed."
+      }
+    ]
+  },
+  {
+    "day": 27,
+    "weekday": "Sun",
+    "city": "Osaka",
+    "title": "A free day in Osaka",
+    "tag": "Open day",
+    "summary": "No activities are listed in the sheet for this date.",
+    "items": []
+  },
+  {
+    "day": 28,
+    "weekday": "Mon",
+    "city": "Osaka",
+    "title": "The way home",
+    "tag": "Osaka → Kansai → Singapore",
+    "summary": "A morning airport transfer, then fly back to Singapore.",
+    "items": [
+      {
+        "name": "Taxi to Kansai Airport",
+        "at": "Morning",
+        "type": "travel",
+        "where": "Kansai International Airport, Terminal 1",
+        "note": "The sheet allows about 50–65 minutes for the drive."
+      },
+      {
+        "name": "Fly to Singapore",
+        "at": "Late morning",
+        "type": "travel",
+        "where": "Kansai → Changi",
+        "note": "The sheet puts arrival in the late afternoon. Use the private itinerary for boarding details."
+      }
+    ]
+  }
+];

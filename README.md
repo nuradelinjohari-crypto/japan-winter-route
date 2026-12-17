@@ -1,0 +1,14 @@
+# Winter in Kansai
+A static, mobile-first itinerary for 20–28 December 2026. No dependencies, accounts, or API keys at runtime.
+
+## Edit
+- `itinerary.js`: dates, public stops, rough travel windows, notes and categories (`travel`, `food`, `see`, `shop`). Add or edit an entry here. Keep dates 20–28 for the current `#dec-XX` URL scheme.
+- `index.html`: lead illustration, route links and copy.
+- `style.css`: responsive layout and colour.
+- `app.js`: dates, filters, local anchors and map links.
+
+Run `python3 -m http.server 8019` from the root and open http://localhost:8019.
+GitHub Pages serves `main` from the repository root. Commit only reviewed public content.
+
+## Public data
+The source itinerary intentionally isn't linked or committed. Do not add personal addresses, lodging details, exact booked transport details, booking references, seats, guest information or documents. The site is public even though it asks search engines not to index it. 22 December has two conflicting source entries and is marked tentative; dates with no activities remain open.

@@ -44,7 +44,7 @@ export const geoStops={
  "Motosue Kinosaki Sohonke, 97 Yushima":[35.624208,134.8132851],
  "Terakoya Honpo Kinosaki, 677 Yushima":[35.626595,134.8119362],
  "名代こうら焼, Kinosaki Onsen":[35.6266805,134.8128617],
- "Tamagomushiba Matsugami, 251 Yushima":[35.625793,134.812225],
+ "Tamagomushiba Matsugami, 251 Yushima":[35.6262043,134.812062],
  "Hakkou Anka Ukawa, Kinosaki Onsen":[35.624102,134.8130162],
  "Kinosaki Tokiwa Garden, Kinosaki Onsen":[35.626629,134.812515],
  "Wagyu Hamburger, 1F 1-3-24 Dotonbori, Osaka":[34.6686804,135.5051556]
@@ -90,7 +90,7 @@ export const geoSources={
  "Motosue Kinosaki Sohonke, 97 Yushima":"https://motosue.co.jp/",
  "Terakoya Honpo Kinosaki, 677 Yushima":"https://www.openstreetmap.org/node/6132530532",
  "名代こうら焼, Kinosaki Onsen":"https://visitkinosaki.com/dining-area/kinosaki-onsen/page/4/",
- "Tamagomushiba Matsugami, 251 Yushima":"https://kinosaki-spa.gr.jp/directory/tamagomushiba/",
+ "Tamagomushiba Matsugami, 251 Yushima":"https://www.tv-osaka.co.jp/ip4/tabi/onair/spot_otona/2125936_6118.html",
  "Hakkou Anka Ukawa, Kinosaki Onsen":"https://visitkinosaki.com/dining-area/kinosaki-onsen/page/4/",
  "Kinosaki Tokiwa Garden, Kinosaki Onsen":"https://tokiwagarden.com/en/",
  "Wagyu Hamburger, 1F 1-3-24 Dotonbori, Osaka":"https://halalmap.org/en/places/halal-restaurants/japan/osaka/wagyu-hamburger"
@@ -108,7 +108,7 @@ export const geoMeta={
  "Kiyamachi Street, Kinosaki":{"label":"Kiyamachi Street · museum entrance","area":true},
  "Yakushi Park":{"label":"Yakushi Park · Motoyu","area":false},
  "Kinosaki Onsen":{"label":"Kinosaki town centre · Ichino-yu area","area":true},
- "Tamagomushiba Matsugami, 251 Yushima":{"label":"Matsugami · government address point, 251 Yushima","area":false}
+ "Tamagomushiba Matsugami, 251 Yushima":{"label":"Matsugami · shop map pin, 251 Yushima","area":false}
 };
 export const geoLegs={
  "20":[{"from":"Singapore Changi Airport Terminal 1","to":"Kansai International Airport Terminal 1","mode":"flight","label":"Changi → Kansai","distanceM":4902000,"distanceKind":"Straight-line flight reference, not flown distance"},{"from":"Kansai International Airport Terminal 1","to":"Shin-Osaka Station","mode":"transit","label":"HARUKA 22","source":"https://www.jorudan.co.jp/norikae/route/%E9%96%A2%E8%A5%BF%E7%A9%BA%E6%B8%AF_%E6%96%B0%E5%A4%A7%E9%98%AA.html?Ddd=12&Dym=202609","distanceM":60800,"distanceKind":"Published rail distance"},{"from":"Shin-Osaka Station","to":"Kinosaki Onsen Station","mode":"transit","label":"Kounotori 13","source":"https://timetable.jr-odekake.net/train-timetable/200151?date=20261023"}],

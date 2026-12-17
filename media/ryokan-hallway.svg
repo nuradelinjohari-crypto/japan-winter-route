@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1050" preserveAspectRatio="xMidYMid slice" role="presentation">
+ <defs>
+  <linearGradient id="walls" x2="1" y2="0" gradientUnits="objectBoundingBox">
+   <stop stop-color="#100c08"/><stop offset=".45" stop-color="#372313"/><stop offset=".64" stop-color="#5b3520"/><stop offset="1" stop-color="#160e0a"/>
+  </linearGradient>
+  <linearGradient id="floor" x1=".48" x2=".46" y2="1">
+   <stop stop-color="#915b2e"/><stop offset=".42" stop-color="#4a2f1d"/><stop offset="1" stop-color="#1a100a"/>
+  </linearGradient>
+  <linearGradient id="screen" x2=".85" y2="1">
+   <stop stop-color="#ecc490"/><stop offset=".38" stop-color="#c89361"/><stop offset="1" stop-color="#664329"/>
+  </linearGradient>
+  <radialGradient id="glow"><stop stop-color="#ffc67f" stop-opacity=".63"/><stop offset=".5" stop-color="#d28641" stop-opacity=".26"/><stop offset="1" stop-color="#873f1b" stop-opacity="0"/></radialGradient>
+  <radialGradient id="shade"><stop offset=".35" stop-color="#110b08" stop-opacity="0"/><stop offset="1" stop-color="#0d0906" stop-opacity=".74"/></radialGradient>
+  <filter id="soft" x="-.2" y="-.2" width="1.4" height="1.4"><feGaussianBlur stdDeviation="12"/></filter>
+  <filter id="haze" x="-.3" y="-.3" width="1.6" height="1.6"><feGaussianBlur stdDeviation="38"/></filter>
+ </defs>
+ <path fill="#1b110a" d="M0 0h1600v1050H0z"/>
+ <g filter="url(#soft)">
+  <path fill="url(#walls)" d="M-40-30H1640V930H-40Z"/>
+  <path fill="#23170e" d="M-50-40h1700l-747 405H728Z"/>
+  <path fill="#150e0a" d="M-90-5 736 363v307L-90 853Z"/>
+  <path fill="#342219" d="M1660-25 926 359V651l734 295Z"/>
+  <path fill="url(#floor)" d="M-40 885 732 635h192l735 265v200H-40Z"/>
+  <path fill="#533626" d="m141 139 548 230v271L144 790Z"/>
+  <path fill="url(#screen)" opacity=".65" d="m202 202 423 182v244L207 743Z"/>
+  <path fill="#332013" d="m1143 216 497-234v872l-493-167Z"/>
+  <path fill="url(#screen)" opacity=".86" d="m1241 222 252-126v632l-252-79Z"/>
+  <path fill="url(#screen)" opacity=".8" d="M744 368h178v271H744Z"/>
+  <path fill="#392317" d="M804 386h63v236h-63Z"/>
+  <path stroke="#22150e" stroke-width="16" d="m222 266 392 144m-390-52 391 97m-384 14 384 30m-382 90 383-44m-383 127 381-82M307 262v444m107-408v371m83-340v317m67-285v267M1238 367l254-69m-253 165 249-25m-248 119 248 17m-249 65 253 64m-172-542v517m96-563v588"/>
+  <path stroke="#21140d" stroke-width="29" d="M-20 99 733 379m-449-262 446 245m243-17 551-299M677 286v389m285-397v409m139-498v531M3 847l731-211m188-4 692 238"/>
+  <path stroke="#8a5839" stroke-opacity=".55" stroke-width="8" d="M734 648 273 1082m492-434-196 435m279-435 160 433m-80-435 494 454"/>
+ </g>
+ <ellipse filter="url(#haze)" cx="844" cy="426" rx="326" ry="233" fill="url(#glow)"/>
+ <ellipse filter="url(#haze)" cx="1290" cy="303" rx="286" ry="284" fill="url(#glow)" opacity=".67"/>
+ <g filter="url(#soft)">
+  <ellipse cx="844" cy="420" rx="38" ry="23" fill="#e9bc82" opacity=".67"/>
+  <ellipse cx="1250" cy="263" rx="30" ry="38" fill="#e5a568" opacity=".55"/>
+ </g>
+ <path fill="url(#shade)" d="M0 0h1600v1050H0z"/>
+</svg>

@@ -59,13 +59,17 @@ export function mapHTML(v){
   return `<li><div><strong>${esc(label(l.from))} → ${esc(label(l.to))}</strong><small>${esc(l.label||l.mode||'Route')}${Number.isFinite(l.distanceM)?' · '+formatDistance(l.distanceM):''}${l.distanceKind?' · '+esc(l.distanceKind):''}</small></div>${/^flight$/i.test(l.mode||'')?(l.source&&/^https:\/\//.test(l.source)?ext(l.source,'Source'):''):ext(route(end(l.from),end(l.to),mode),'Directions')}</li>`;
  }).join('');
  return `<section class="atlas geo-atlas" aria-labelledby="map-title">
-   <div class="atlas-head"><div><p>Daily map · English</p><h4 id="map-title">${esc(v.caption)}</h4></div><span>Dec ${v.day}</span></div>
-   <div class="geo-map-wrap"><div class="geo-canvas" role="region" aria-label="Interactive map for December ${v.day}"><div class="geo-fallback">Loading the street map… <br>Use the stop list below for directions.</div></div>${weatherMarkup(v.dayData)}</div>
-   <div class="geo-actions"><div class="geo-layer" role="group" aria-label="Map view"><button type="button" data-geo-layer="street" aria-pressed="${mapLayer==='street'}">Street</button><button type="button" data-geo-layer="satellite" aria-pressed="${mapLayer==='satellite'}">Satellite</button></div><button type="button" data-geo-fit>See all pins</button><button type="button" data-geo-export>Export pins for My Maps</button>${directionsLink?ext(directionsLink,'Open day route in Google Maps'):mainLink?ext(place(mainLink.query,mainLink.point),'Open in Google Maps'):''}</div>
-   ${weatherPanelMarkup(v.dayData)}
-   <div class="geo-selected" aria-live="polite"><p>Tap a pin or stop to see its time, notes and directions.</p></div>
+   <div class="atlas-head"><div><p>Daily map · English</p><h4 id="map-title">${esc(v.caption)}</h4></div><button class="geo-menu-button" type="button" data-geo-menu aria-haspopup="dialog" aria-controls="map-menu"><span aria-hidden="true">☰</span> Map menu</button></div>
+   <div class="geo-map-wrap"><div class="geo-canvas" role="region" aria-label="Interactive map for December ${v.day}"><div class="geo-fallback">Loading the street map… <br>Open the map menu for places and directions.</div></div></div>
+   <dialog class="geo-drawer" id="map-menu" aria-labelledby="map-menu-title">
+   <header><h4 id="map-menu-title">Map menu</h4><button type="button" data-geo-close aria-label="Close map menu">×</button></header>
+   <nav class="geo-drawer-nav" aria-label="Map menu sections"><button type="button" data-geo-tab="places" aria-pressed="true">Places</button><button type="button" data-geo-tab="weather" aria-pressed="false">Weather</button><button type="button" data-geo-tab="views" aria-pressed="false">Map views</button></nav>
+   <section data-geo-panel="views" hidden><div class="geo-actions"><div class="geo-layer" role="group" aria-label="Map view"><button type="button" data-geo-layer="street" aria-pressed="${mapLayer==='street'}">Street</button><button type="button" data-geo-layer="satellite" aria-pressed="${mapLayer==='satellite'}">Satellite</button></div><button type="button" data-geo-fit>See all pins</button><button type="button" data-geo-export>Export pins for My Maps</button>${directionsLink?ext(directionsLink,'Open day route in Google Maps'):mainLink?ext(place(mainLink.query,mainLink.point),'Open in Google Maps'):''}</div></section>
+   <section data-geo-panel="weather" hidden>${weatherMarkup(v.dayData)}${weatherPanelMarkup(v.dayData)}</section>
+   <section data-geo-panel="places"><div class="geo-selected" aria-live="polite"><p>Tap a pin or stop to see its time, notes and directions.</p></div>
    <div class="geo-lists"><ol class="geo-stops" aria-label="Stops">${v.stops.map(s=>`<li><button type="button" class="geo-stop ${s.isNew?'geo-new':''}" data-geo-stop="${s.i}" aria-pressed="false"><span>${pin(s.i)}</span><strong>${esc(s.label)}</strong><small>${esc(s.at)}${s.area?' · area reference':!s.point?' · place link':''}</small></button></li>`).join('')}</ol>
-   ${legHTML?`<div class="geo-legs"><h5>Between stops</h5><ul>${legHTML}</ul><small>Walking and driving distances are routed estimates. Rail and flight distances are labeled separately.</small></div>`:''}</div>
+   ${legHTML?`<div class="geo-legs"><h5>Between stops</h5><ul>${legHTML}</ul><small>Walking and driving distances are routed estimates. Rail and flight distances are labeled separately.</small></div>`:''}</div></section>
+   </dialog>
  </section>`;
 }
 function loadLeaflet(){
@@ -99,6 +103,16 @@ export function mountMap(root,v,allViews){
  viewKey=root;
  instance?.remove();instance=null;markers=new Map();stylingObserver?.disconnect();
  const canvas=root.querySelector('.geo-canvas');
+ const drawer=root.querySelector('.geo-drawer');
+ const menu=root.querySelector('[data-geo-menu]');
+ const selectTab=tab=>{
+  root.querySelectorAll('[data-geo-panel]').forEach(p=>p.hidden=p.dataset.geoPanel!==tab);
+  root.querySelectorAll('[data-geo-tab]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.geoTab===tab)));
+  if(tab==='weather'&&root.querySelector('[data-wx-panel]')?.hidden)root.querySelector('[data-wx-toggle]')?.click();
+ };
+ const closeDrawer=()=>{if(drawer?.open)drawer.close();};
+ drawer?.addEventListener('close',()=>menu?.focus({preventScroll:true}));
+ drawer?.addEventListener('click',ev=>{if(ev.target===drawer)closeDrawer();});
  let selectLayer;
  weather?.destroy();
  weather=mountWeather(root,v.dayData);
@@ -106,13 +120,21 @@ export function mountMap(root,v,allViews){
  root.addEventListener('trip:map-stop',ev=>localWeather?.select(ev.detail));
  root.addEventListener('click',ev=>{
   const b=ev.target.closest('button');if(!b)return;
-  if(b.hasAttribute('data-geo-stop'))showStop(root,v,Number(b.dataset.geoStop),true);
+  if(b.hasAttribute('data-geo-menu')){if(!drawer.open)drawer.showModal();return;}
+  if(b.hasAttribute('data-geo-close')){closeDrawer();return;}
+  if(b.hasAttribute('data-geo-tab')){selectTab(b.dataset.geoTab);return;}
+  if(b.hasAttribute('data-geo-stop')){
+   const idx=Number(b.dataset.geoStop);showStop(root,v,idx,true);
+   if(v.stops[idx]?.point)closeDrawer();
+  }
   if(b.hasAttribute('data-geo-layer')){
    mapLayer=b.dataset.geoLayer;
    root.querySelectorAll('[data-geo-layer]').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.geoLayer===mapLayer)));
    selectLayer?.();
+   closeDrawer();
   }
-  if(b.hasAttribute('data-geo-fit'))fit(allBounds);
+  if(b.hasAttribute('data-geo-fit')){fit(allBounds);closeDrawer();}
+  if(b.hasAttribute('data-jump'))closeDrawer();
   if(b.hasAttribute('data-geo-export'))downloadKML(allViews());
  });
  loadLeaflet().then(L=>{
@@ -148,9 +170,12 @@ export function mountMap(root,v,allViews){
    }
   }
   for(const s of pts){
-   const pop=`<div class="geo-popup"><strong>${esc(s.label)}</strong><small>${esc(s.at)}</small>${ext(place(s.query,s.point),'Google Maps')}</div>`;
+   const pop=`<div class="geo-popup"><strong>${esc(s.label)}</strong><small>${esc(s.at)}</small>${ext(place(s.query,s.point),'Google Maps')}${Number.isInteger(s.event)?`<button class="txtbtn" data-pin-jump="${s.event}" type="button">See in day plan ↓</button>`:''}</div>`;
    const icon=L.divIcon({className:'geo-pin'+(s.isNew?' geo-pin-new':''),html:`<span>${pin(s.i)}</span>`,iconSize:[27,27],iconAnchor:[13,13],popupAnchor:[0,-10]});
-   const marker=L.marker(s.point,{icon,alt:s.label,title:s.label,keyboard:true,riseOnHover:true}).bindPopup(pop).on('click',()=>showStop(root,v,s.i,false)).addTo(instance);
+   const marker=L.marker(s.point,{icon,alt:s.label,title:s.label,keyboard:true,riseOnHover:true}).bindPopup(pop).on('click',()=>showStop(root,v,s.i,false)).on('popupopen',event=>{
+    const b=event.popup.getElement()?.querySelector('[data-pin-jump]');
+    if(b)b.addEventListener('click',()=>root.dispatchEvent(new CustomEvent('trip:show-entry',{bubbles:true,detail:s.event})),{once:true});
+   }).addTo(instance);
    markers.set(s.i,marker);
   }
   allBounds=L.latLngBounds(pts.map(s=>s.point));

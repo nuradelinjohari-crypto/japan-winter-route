@@ -426,5 +426,45 @@
       135.4956416
     ],
     "plan": true
+  },
+  {
+    "date": "2026-12-25",
+    "at": "14:15 option",
+    "type": "see",
+    "title": "Optional · Make a glass bead in Kobe",
+    "where": "Kobe Lampwork Glass Museum, 2F, 79 Kyomachi",
+    "note": "Swap in for part of the shopping walk. Workshop is ¥1,350 for one bead plus ¥500 admission; allow time to cool. Walk from Motomachi. Not booked.",
+    "url": "https://www.lampwork-museum.com/wp/en/experience_en/",
+    "point": [
+      34.68861,
+      135.19372
+    ],
+    "source": "https://www.openstreetmap.org/node/6403847583",
+    "plan": true
+  },
+  {
+    "date": "2026-12-26",
+    "at": "16:15 option",
+    "type": "see",
+    "title": "Optional · Osaka Ukiyo-e Museum",
+    "where": "Osaka Ukiyoe Museum, 3F, 2-2-23 Shinsaibashisuji",
+    "note": "Swap in during the Shinsaibashi walk. Adult ¥1,000; last entry 16:30. Third floor by stairs only. Not booked.",
+    "url": "https://osaka-ukiyoe-museum.com/en/userguide.html",
+    "point": [
+      34.671,
+      135.50151
+    ],
+    "source": "https://www.google.com/maps/search/%E5%A4%A7%E9%98%AA%E6%B5%AE%E4%B8%96%E7%B5%B5%E7%BE%8E%E8%A1%93%E9%A4%A8",
+    "plan": true
+  },
+  {
+    "date": "2026-12-21",
+    "at": "16:15 option",
+    "type": "food",
+    "title": "Optional · Soy-milk doughnuts at Hasegawa",
+    "where": "Hasegawa Tofu Shop, 168 Yushima, Kinosaki Onsen",
+    "note": "Cash only. The local tourism office lists 16:00–18:00 for the afternoon opening. Ask about ingredients if needed.",
+    "url": "https://kinosaki-spa.gr.jp/directory/hasegawa-tofu/",
+    "plan": true
   }
 ]

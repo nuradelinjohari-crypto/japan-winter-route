@@ -1,5 +1,5 @@
 # Winter in Kansai
-A static, mobile-first itinerary for 20–28 December 2026. No dependencies, accounts, or API keys at runtime.
+A static, mobile-first itinerary for 20–28 December 2026. The site uses locally bundled Leaflet, OpenStreetMap tiles and Open-Meteo forecasts. Viewers need no account or API key. Google Maps navigation opens separately.
 
 ## Edit
 - `itinerary.js`: dates, public stops, rough travel windows, notes and categories (`travel`, `food`, `see`, `shop`). Add or edit an entry here. Keep dates 20–28 for the current `#dec-XX` URL scheme.
@@ -7,7 +7,9 @@ A static, mobile-first itinerary for 20–28 December 2026. No dependencies, acc
 - `index.html`: lead illustration, route links and copy.
 - `style.css`: responsive layout and colour.
 - `app.js`: day navigation, pins, filters and image cards.
-- `routes.js`: daily schematic maps and the sheet’s printed flight/train times, with JST/SGT labels. Match each zero-based card index to the corresponding entry in `itinerary.js`.
+- `routes.js`: daily map stop labels and the sheet’s printed flight/train times, with JST/SGT labels. Match each zero-based card index to the corresponding entry in `itinerary.js`.
+- `geo-data.js` / `live-map.js`: sourced venue coordinates, routed estimates where available, and map/stop details. Leave unverified positions unpinned rather than guessing. Google My Maps can import the all-pins KML.
+- `weather.js`: trip-date forecasts at the city or selected pin. Times use the selected location’s time zone. Forecasts can change and are not used to modify the itinerary.
 - `photos.js` / `media/`: Wikimedia originals or thumbnails and their authors, source links and licences. Credits surface inline. `art.js` supplies original illustrative placeholders for stops without a verified reusable photo.
 
 Run `python3 -m http.server 8019` from the root and open http://localhost:8019.

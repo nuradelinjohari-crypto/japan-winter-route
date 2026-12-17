@@ -1,0 +1,2 @@
+# Preserve upstream Leaflet bytes for integrity checks.
+vendor/leaflet/** -text whitespace=cr-at-eol

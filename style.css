@@ -50,3 +50,91 @@ body{background:var(--bg);background-image:repeating-linear-gradient(11deg,rgba(
 .new-label{display:inline-block;padding:.18em .55em;background:#f6dc85;border:1px solid #d9b951;border-radius:4px;font-size:.7rem;font-weight:700;letter-spacing:.035em}
 .new-key{display:flex;align-items:center;gap:.5rem;margin:.6rem 0;font-size:.85rem}
 .new-key span{width:.75rem;height:.75rem;background:#f6dc85;border:1px solid #ad7e22;border-radius:2px}
+
+/* Winter journal: washi leaves, dark wood and a real Kinosaki frontispiece. */
+:root{
+ --ink:#2e2c25;--muted:#655e51;--bg:#f5f1e7;--blue:#ece5d6;--line:#c8beaa;
+ --dark:#343a32;--coral:#b85345;--display:"Iowan Old Style","Palatino Linotype","Book Antiqua",Palatino,Georgia,"Yu Mincho",serif;
+ --paper:#fbf8ef;--seal:#984134;--wood:#302718;
+}
+body{
+ background-color:var(--bg);
+ background-image:repeating-linear-gradient(6deg,#58452b04 0 1px,transparent 1px 6px);
+}
+.top{background:var(--paper);color:var(--ink)}
+.topline,.foot{min-height:54px}
+.topline>a{font-size:12px;font-weight:650}
+.brand{font-weight:550}
+.brand span{color:var(--seal);font:17px/1 "Yu Mincho","Noto Serif CJK JP",serif;vertical-align:-.08em}
+.skip{z-index:1000}
+:focus-visible{outline-color:var(--seal)}
+.hero{
+ padding:clamp(15px,4vw,62px) 0;
+ background:
+  linear-gradient(115deg,#171614bb 2%,transparent 60%,#21190f77),
+  repeating-linear-gradient(90deg,#171612 0 2px,#3b3226 2px 6px,#33281b 6px 31px,#221d16 31px 34px);
+}
+.hero-grid{
+ grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr);
+ gap:0;min-height:clamp(285px,36vw,490px);align-items:stretch;
+}
+.intro{
+ position:relative;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;isolation:isolate;
+ padding:clamp(23px,5.5vw,77px) clamp(20px,5vw,62px);
+ background:var(--paper);
+ background-image:repeating-linear-gradient(78deg,#7c644408 0 1px,transparent 1px 8px);
+}
+.journal-mark{
+ position:absolute;top:clamp(14px,2.5vw,30px);right:clamp(13px,2vw,27px);
+ writing-mode:vertical-rl;border:1px solid #a8413866;color:var(--seal);padding:6px 4px;
+ font:17px/1.06 "Yu Mincho","Hiragino Mincho ProN","Noto Serif CJK JP",serif;letter-spacing:.12em;
+}
+.overline{font:11px/1.45 var(--mono);letter-spacing:.04em;margin:0 0 15px;color:var(--muted)}
+.intro h1{font:400 clamp(46px,6.2vw,89px)/.9 var(--display);letter-spacing:-.076em;color:var(--ink)}
+.intro>p:not(.overline){font-size:14px;line-height:1.5;margin:1.6rem 0 1.25rem;max-width:28ch}
+.route{
+ border-top:1px solid var(--line);padding-top:.7rem;gap:7px 11px;
+ font:500 11px/1.5 var(--mono);flex-wrap:wrap;
+}
+.route a{font-weight:600;text-decoration-thickness:1px}.route a:hover{color:var(--seal)}
+.hero .frontispiece{display:grid;grid-template-rows:1fr auto;padding:0;max-height:none;min-width:0;background:#2b261d;border:0;overflow:visible}
+.frontispiece-photo{position:relative;isolation:isolate;min-width:0;min-height:0}
+.frontispiece-photo::after{content:"";inset:0;position:absolute;background:linear-gradient(110deg,#33230f33,transparent 50%,#21190c33);pointer-events:none}
+.frontispiece-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%;display:block}
+.hero .frontispiece figcaption{position:static;align-items:baseline;gap:4px 12px;flex-wrap:wrap;padding:8px 12px;color:#f4e9d6;font:10px/1.45 var(--mono)}
+.hero .frontispiece figcaption span:first-child{display:block}
+.plan{padding-top:clamp(23px,4vw,58px)}
+.sec-head{border-bottom:1px solid var(--line);padding-bottom:11px;margin-bottom:13px}
+.sec-head h2{font-size:clamp(35px,5vw,62px)}
+.sec-head p{padding-left:6px}
+.rail a{background:#f8f4e9}.rail a:hover{background:#e8e1d4}
+.rail a[aria-current=date]{background:var(--dark);box-shadow:inset 0 -3px var(--coral)}
+.rail a:focus-visible{outline-offset:-3px}
+.atlas{background:var(--paper)}
+.atlas-head h4,.schedule-head h4{letter-spacing:-.045em}
+.day-head{background:#ebe4d5;border-top:1px solid var(--line)}
+.day-stamp{color:var(--seal);border-color:#a8413888}
+.events{gap:7px}.event{background:var(--paper)}
+.event-photo,.event-photo figcaption{background:#eee7da}.event-photo img{filter:saturate(.86)}
+.controls button{border-radius:2px}.ticket{background:#eee5d5;border-left-color:var(--seal)}
+.ticket-end strong{color:#7f3429}
+footer{background:#342c20;color:#f3e8d1;border-top:0}
+.event.new-event{background:#fff5cf;border-color:#d9b951}
+@media(max-width:720px){
+ .hero{padding:13px 0}
+ .hero-grid{grid-template-columns:1fr;min-height:0}
+ .intro{min-height:0;padding:19px 17px 15px}
+ .journal-mark{top:14px;right:14px;font-size:13px}
+ .intro h1{font-size:clamp(36px,10.9vw,62px);line-height:.91}
+ .intro h1 br{display:none}
+ .intro .overline{margin:0 0 8px}
+ .intro>p:not(.overline){margin:9px 0;font-size:13px;max-width:36ch}
+ .route{font-size:10px;gap:4px 8px;padding-top:5px}
+ .route a{display:inline-flex;min-height:26px;align-items:center}
+ .frontispiece-photo{height:clamp(132px,37vw,225px)}
+ .frontispiece-photo img{object-position:50% 56%}
+ .hero .frontispiece figcaption{font-size:9px;padding:6px 8px}
+ .sec-head p{font-size:10px}
+ .topline,.foot{min-height:45px}
+ .topline,.topline>a{font-size:11px}
+}

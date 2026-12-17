@@ -4,6 +4,7 @@ const kix='Kansai International Airport Terminal 1';
 const kStation='Kinosaki Onsen Station';
 const sin='Singapore Changi Airport Terminal 1';
 const san='Hanshin Kobe-Sannomiya Station';
+const jrSan='JR Sannomiya Station, Kobe';
 const nami='Osaka-Namba Station';
 export const maps={
 20:{style:'regional',caption:'Singapore → Kinosaki',kanji:'到着',water:'Sea of Japan',links:[kix,kStation,'transit',['Shin-Osaka Station']],stops:[
@@ -12,8 +13,8 @@ export const maps={
  s('Yakushi Park','Yakushi Park, '+town,99,212,1,'09:00'),s('Ropeway','Kinosaki Onsen Ropeway',174,107,6,'10:30'),s('Kiyamachi','Kiyamachi Koji, '+town,330,158,8,'11:15'),s('Straw Craft Museum','Kinosaki Straw Craft Museum',451,207,11,'Flexible'),s('Ekidori','Kinosaki Onsen Station',611,236,17,'14:30'),s('Ichino-yu','Ichino-yu, '+town,420,83,28,'21:00 · public bath')]},
 22:{style:'regional',caption:'Kannabe or Kinosaki',kanji:'山と湯',water:'Sea of Japan',alternative:true,links:[kStation,'Kannabe Highlands, Toyooka','transit',[]],stops:[
  s('Kinosaki Onsen',town,605,90,1,'Indoor fallback'),s('Kannabe Highlands','Kannabe Highlands, Toyooka',206,192,0,'Check slope status')]},
-23:{style:'regional',caption:'Kinosaki → Kobe',kanji:'神戸',water:'Osaka Bay',links:[kStation,san,'transit',[]],stops:[
- s('Kinosaki Station',kStation,171,78,0,'14:14 JST'),s('Sannomiya',san,505,199,0,'16:46 JST'),s('Kobe','Sannomiya, Kobe',605,213,1,'Taxi after arrival')]},
+23:{style:'regional',caption:'Kinosaki → Kobe',kanji:'神戸',water:'Osaka Bay',links:[kStation,jrSan,'transit',[]],stops:[
+ s('Kinosaki Station',kStation,171,78,0,'14:14 JST'),s('JR Sannomiya',jrSan,505,199,0,'16:46 JST'),s('Kobe','Sannomiya, Kobe',605,213,1,'Taxi after arrival')]},
 24:{style:'regional',caption:'Kobe · no route planned',kanji:'余白',water:'Osaka Bay',stops:[s('Kobe','Kobe, Japan',410,153,null,'Open day')]},
 25:{style:'regional',caption:'Kobe · no route planned',kanji:'余白',water:'Osaka Bay',stops:[s('Kobe','Kobe, Japan',410,153,null,'Open day')]},
 26:{style:'regional',caption:'Kobe → Osaka',kanji:'大阪',water:'Osaka Bay',links:[san,nami,'transit',[]],stops:[

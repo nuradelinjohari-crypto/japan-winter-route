@@ -9,12 +9,12 @@ if(!document.querySelector('link[href="'+css+'"]')) {
 const esc=(s='')=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
 const enc=encodeURIComponent;
 const valid=p=>Array.isArray(p)&&p.length===2&&p.every(Number.isFinite)&&Math.abs(p[0])<=90&&Math.abs(p[1])<=180;
-const place=(name,pt)=>'https://www.google.com/maps/search/?api=1&query='+enc(valid(pt)?pt.join(','):name);
-const route=(from,to,mode,waypoints=[])=>'https://www.google.com/maps/dir/?api=1&origin='+enc(from)+'&destination='+enc(to)+'&travelmode='+mode+(waypoints.length?'&waypoints='+enc(waypoints.join('|')):'');
+const place=(name,pt)=>'https://www.google.com/maps/search/?api=1&hl=en&query='+enc(valid(pt)?pt.join(','):name);
+const route=(from,to,mode,waypoints=[])=>'https://www.google.com/maps/dir/?api=1&hl=en&origin='+enc(from)+'&destination='+enc(to)+'&travelmode='+mode+(waypoints.length?'&waypoints='+enc(waypoints.join('|')):'');
 const ext=(href,html)=>`<a href="${esc(href)}" target="_blank" rel="noopener noreferrer">${html} <span aria-hidden="true">↗</span></a>`;
 const pin=i=>i+1;
 const center={20:[35.625,134.811],21:[35.625,134.811],22:[35.59,134.74],23:[34.694,135.195],24:[34.694,135.195],25:[34.694,135.195],26:[34.668,135.501],27:[34.668,135.501],28:[34.435,135.244]};
-let leaflet, instance, viewKey, markers=new Map(), allBounds, localBounds, stylingObserver, weather;
+let leaflet, instance, viewKey, markers=new Map(), allBounds, localBounds, stylingObserver, weather, mapLayer='street';
 const byKey=k=>Object.hasOwn(geoStops,k)&&valid(geoStops[k])?geoStops[k]:null;
 const lookup=(x)=>[x.query,x.where,x.label].map(byKey).find(Boolean)||null;
 const modeFor=m=>/walk|foot|pedestrian/i.test(m||'')?'walking':/rail|train|transit|bus/i.test(m||'')?'transit':'driving';
@@ -27,7 +27,7 @@ function addContextStops(stops,dayItems){
  for(const [event,x] of dayItems.entries()){
   const query=x.where||x.name;
   if(x.private||pack.some(p=>p.event===event||p.query===query))continue;
-  const point=lookup({where:x.where,label:x.name});
+  const point=valid(x.point)?x.point:lookup({where:x.where,label:x.name});
   if(!point&&!x.isNew)continue;
   pack.push({label:x.name,query,where:x.where,note:x.at||'Flexible',event,isNew:x.isNew,point});
  }
@@ -41,7 +41,7 @@ export function mapView(d,m,items,transits){
    const a=items[x.event]||{};
    const locKey=[x.query,x.where,x.label].find(k=>byKey(k));
    const area=geoMeta[locKey]?.area===true;
-   const source=geoSources[locKey];
+   const source=geoSources[locKey]||(x.point&&a.source)||null;
    return {...x,point:x.point||lookup(x),i,label:x.label,area,source,at:timing(x,d,transits),
     trip:!a.private?clock(transits[d.day]?.[x.event]):'',detail:!a.private?a.note||'':''};
   }),
@@ -50,7 +50,8 @@ export function mapView(d,m,items,transits){
 }
 export function mapHTML(v){
  const mainLink=v.stops.find(s=>s.point&&s.point[1]>120)||v.stops[0];
- const directionsLink=v.routePlan&&v.routePlan[2]!=='driving'&&!(v.routePlan[2]==='transit'&&v.routePlan[3].length)?route(...v.routePlan):'';
+ const townTransfer={22:['Kinosaki Onsen Station','Izushi Bus Center, Toyooka','transit'],24:['Kobe Municipal Subway Sannomiya Station','Arima Onsen Station','transit']};
+ const directionsLink=townTransfer[v.day]?route(...townTransfer[v.day]):v.routePlan&&v.routePlan[2]!=='driving'&&!(v.routePlan[2]==='transit'&&v.routePlan[3].length)?route(...v.routePlan):'';
  const legHTML=v.legs.map(l=>{
   const label=q=>v.stops.find(s=>s.query===q)?.label||q;
   const mode=modeFor(l.mode);
@@ -58,9 +59,9 @@ export function mapHTML(v){
   return `<li><div><strong>${esc(label(l.from))} → ${esc(label(l.to))}</strong><small>${esc(l.label||l.mode||'Route')}${Number.isFinite(l.distanceM)?' · '+formatDistance(l.distanceM):''}${l.distanceKind?' · '+esc(l.distanceKind):''}</small></div>${/^flight$/i.test(l.mode||'')?(l.source&&/^https:\/\//.test(l.source)?ext(l.source,'Source'):''):ext(route(end(l.from),end(l.to),mode),'Directions')}</li>`;
  }).join('');
  return `<section class="atlas geo-atlas" aria-labelledby="map-title">
-   <div class="atlas-head"><div><p>旅の地図 · Daily map</p><h4 id="map-title">${esc(v.caption)}</h4></div><span>Dec ${v.day}</span></div>
+   <div class="atlas-head"><div><p>Daily map · English</p><h4 id="map-title">${esc(v.caption)}</h4></div><span>Dec ${v.day}</span></div>
    <div class="geo-map-wrap"><div class="geo-canvas" role="region" aria-label="Interactive map for December ${v.day}"><div class="geo-fallback">Loading the street map… <br>Use the stop list below for directions.</div></div>${weatherMarkup(v.dayData)}</div>
-   <div class="geo-actions"><button type="button" data-geo-fit>See all pins</button><button type="button" data-geo-export>Export pins for My Maps</button>${directionsLink?ext(directionsLink,'Open day route in Google Maps'):mainLink?ext(place(mainLink.query,mainLink.point),'Open in Google Maps'):''}</div>
+   <div class="geo-actions"><div class="geo-layer" role="group" aria-label="Map view"><button type="button" data-geo-layer="street" aria-pressed="${mapLayer==='street'}">Street</button><button type="button" data-geo-layer="satellite" aria-pressed="${mapLayer==='satellite'}">Satellite</button></div><button type="button" data-geo-fit>See all pins</button><button type="button" data-geo-export>Export pins for My Maps</button>${directionsLink?ext(directionsLink,'Open day route in Google Maps'):mainLink?ext(place(mainLink.query,mainLink.point),'Open in Google Maps'):''}</div>
    ${weatherPanelMarkup(v.dayData)}
    <div class="geo-selected" aria-live="polite"><p>Tap a pin or stop to see its time, notes and directions.</p></div>
    <div class="geo-lists"><ol class="geo-stops" aria-label="Stops">${v.stops.map(s=>`<li><button type="button" class="geo-stop ${s.isNew?'geo-new':''}" data-geo-stop="${s.i}" aria-pressed="false"><span>${pin(s.i)}</span><strong>${esc(s.label)}</strong><small>${esc(s.at)}${s.area?' · area reference':!s.point?' · place link':''}</small></button></li>`).join('')}</ol>
@@ -98,6 +99,7 @@ export function mountMap(root,v,allViews){
  viewKey=root;
  instance?.remove();instance=null;markers=new Map();stylingObserver?.disconnect();
  const canvas=root.querySelector('.geo-canvas');
+ let selectLayer;
  weather?.destroy();
  weather=mountWeather(root,v.dayData);
  const localWeather=weather;
@@ -105,6 +107,11 @@ export function mountMap(root,v,allViews){
  root.addEventListener('click',ev=>{
   const b=ev.target.closest('button');if(!b)return;
   if(b.hasAttribute('data-geo-stop'))showStop(root,v,Number(b.dataset.geoStop),true);
+  if(b.hasAttribute('data-geo-layer')){
+   mapLayer=b.dataset.geoLayer;
+   root.querySelectorAll('[data-geo-layer]').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.geoLayer===mapLayer)));
+   selectLayer?.();
+  }
   if(b.hasAttribute('data-geo-fit'))fit(allBounds);
   if(b.hasAttribute('data-geo-export'))downloadKML(allViews());
  });
@@ -116,8 +123,24 @@ export function mountMap(root,v,allViews){
   instance=L.map(canvas,{scrollWheelZoom:false,attributionControl:true,minZoom:3});
   instance.setView(v.fallback,14);
   instance.attributionControl.setPrefix(false);
-  const tiles=L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>'}).addTo(instance);
-  tiles.on('tileerror',()=>canvas.classList.add('no-tiles')).on('tileload',()=>canvas.classList.remove('no-tiles'));
+  const gsi='https://cyberjapandata.gsi.go.jp/xyz/';
+  const credit='<a href="https://maps.gsi.go.jp/development/ichiran.html">Geospatial Information Authority of Japan</a>';
+  const layers={
+   street:L.tileLayer('https://tile.openstreetmap.jp/styles/osm-bright-en/{z}/{x}/{y}.png',{maxNativeZoom:18,maxZoom:19,attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> · <a href="https://wiki.openstreetmap.org/wiki/Japan/OSMFJ_Tileserver">OSM Japan</a>'}),
+   satellite:L.tileLayer(gsi+'seamlessphoto/{z}/{x}/{y}.jpg',{maxNativeZoom:18,maxZoom:19,attribution:credit+' · © <a href="https://www.openstreetmap.org/copyright">OSM</a> routing'})
+  };
+  let activeLayer;
+  selectLayer=()=>{
+   if(activeLayer)instance.removeLayer(activeLayer);
+   canvas.classList.remove('no-tiles');
+   activeLayer=layers[mapLayer];
+   activeLayer.addTo(instance);
+  };
+  Object.values(layers).forEach(layer=>{
+   layer.on('tileerror',()=>{if(layer===activeLayer&&!canvas.querySelector('.leaflet-tile-loaded'))canvas.classList.add('no-tiles');});
+   layer.on('tileload',()=>{if(layer===activeLayer)canvas.classList.remove('no-tiles');});
+  });
+  selectLayer();
   L.control.scale({imperial:false}).addTo(instance);
   for(const leg of v.legs){
    if(Array.isArray(leg.geometry)&&leg.geometry.length>1&&leg.geometry.every(valid)){

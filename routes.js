@@ -11,15 +11,15 @@ export const maps={
  s('Changi T1',sin,66,257,0,'03:05 SGT'),s('Kansai T1',kix,270,229,0,'10:15 JST'),s('Shin-Osaka','Shin-Osaka Station',407,125,1,'13:06 JST'),s('Kinosaki Station',kStation,570,61,2,'16:50 JST'),s('Canal quarter','Kiyamachi Street, '+town,650,124,4,'17:40 JST')]},
 21:{style:'town',caption:'Kinosaki on foot',kanji:'湯の町',water:'Ōtani River',links:['Yakushi Park, '+town,'Ichino-yu, '+town,'walking',['Kinosaki Onsen Ropeway','Kiyamachi Koji, '+town,kStation]],stops:[
  s('Yakushi Park','Yakushi Park, '+town,99,212,1,'09:00'),s('Ropeway','Kinosaki Onsen Ropeway',174,107,6,'10:30'),s('Kiyamachi','Kiyamachi Koji, '+town,330,158,8,'11:15'),s('Straw Craft Museum','Kinosaki Straw Craft Museum',451,207,11,'Flexible'),s('Ekidori','Kinosaki Onsen Station',611,236,17,'14:30'),s('Ichino-yu','Ichino-yu, '+town,420,83,28,'21:00 · public bath')]},
-22:{style:'regional',caption:'Kannabe or Kinosaki',kanji:'山と湯',water:'Sea of Japan',alternative:true,links:[kStation,'Kannabe Highlands, Toyooka','transit',[]],stops:[
+22:{style:'regional',caption:'Kinosaki → Izushi, or Kannabe',kanji:'山と湯',water:'Sea of Japan',alternative:true,links:[kStation,'Kannabe Highlands, Toyooka','transit',[]],stops:[
  s('Kinosaki Onsen',town,605,90,1,'Indoor fallback'),s('Kannabe Highlands','Kannabe Highlands, Toyooka',206,192,0,'Check slope status')]},
 23:{style:'regional',caption:'Kinosaki → Kobe',kanji:'神戸',water:'Osaka Bay',links:[kStation,jrSan,'transit',[]],stops:[
  s('Kinosaki Station',kStation,171,78,0,'14:14 JST'),s('JR Sannomiya',jrSan,505,199,0,'16:46 JST'),s('Kobe','Sannomiya, Kobe',605,213,1,'Taxi after arrival')]},
-24:{style:'regional',caption:'Kobe · no route planned',kanji:'余白',water:'Osaka Bay',stops:[s('Kobe','Kobe, Japan',410,153,null,'Open day')]},
-25:{style:'regional',caption:'Kobe · no route planned',kanji:'余白',water:'Osaka Bay',stops:[s('Kobe','Kobe, Japan',410,153,null,'Open day')]},
+24:{style:'regional',caption:'Sannomiya → Arima Onsen',kanji:'余白',water:'Osaka Bay',stops:[s('Kobe','Kobe, Japan',410,153,null,'Open day')]},
+25:{style:'regional',caption:'Shin-Kobe → Motomachi → Harborland',kanji:'余白',water:'Osaka Bay',stops:[s('Kobe','Kobe, Japan',410,153,null,'Open day')]},
 26:{style:'regional',caption:'Kobe → Osaka',kanji:'大阪',water:'Osaka Bay',links:[san,nami,'transit',[]],stops:[
  s('Kobe-Sannomiya',san,145,114,0,'Midday · no fixed train'),s('Osaka-Namba',nami,571,170,1,'40–45 min by train')]},
-27:{style:'regional',caption:'Osaka · no route planned',kanji:'余白',water:'Osaka Bay',stops:[s('Osaka','Osaka, Japan',410,153,null,'Open day')]},
+27:{style:'regional',caption:'Osaka Castle → Kuromon → Namba',kanji:'余白',water:'Osaka Bay',stops:[s('Osaka','Osaka, Japan',410,153,null,'Open day')]},
 28:{style:'regional',caption:'Osaka → Singapore',kanji:'帰路',water:'Osaka Bay',links:[nami,kix,'driving',[]],stops:[
  s('Osaka','Osaka, Japan',119,77,0,'07:00 JST taxi'),s('Kansai T1',kix,348,144,1,'11:30 JST flight'),s('Changi T1',sin,625,232,1,'17:30 SGT')]},
 };

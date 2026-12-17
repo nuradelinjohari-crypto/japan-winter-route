@@ -8,7 +8,7 @@ const $=s=>document.querySelector(s);
 const kinds={travel:'Travel',food:'Food',see:'Things to do',shop:'Shopping'};
 const e=(s='')=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
 const enc=encodeURIComponent;
-const mapURL=q=>'https://www.google.com/maps/search/?api=1&query='+enc(q);
+const mapURL=q=>'https://www.google.com/maps/search/?api=1&hl=en&query='+enc(q);
 const findImages=q=>'https://www.google.com/search?tbm=isch&q='+enc(q);
 const renderLink=(href,name,cl='')=>`<a ${cl?'class="'+cl+'"':''} href="${e(href)}" target="_blank" rel="noopener noreferrer">${e(name)} <span aria-hidden="true">↗</span></a>`;
 const filters=['all',...Object.keys(kinds)];
@@ -17,6 +17,7 @@ let day=20;
 let currentMapKey='';
 let additions=[];
 let lastFeed='';
+let acceptedFeeds=[[],[],[]];
 const safeURL=value=>{
  try {const u=new URL(value);return u.protocol==='https:'&&!u.username&&!u.password ? u.href : '';} catch {return '';}
 };
@@ -25,17 +26,17 @@ function dayItems(d){
  return d.items.concat(additions.filter(x=>x.date===key&&typeof x.title==='string'&&x.title.trim()).map(x=>({
   name:x.title,at:typeof x.at==='string'?x.at:'Optional',type:Object.hasOwn(kinds,x.type)?x.type:'see',
   where:typeof x.where==='string'?x.where:'',note:typeof x.note==='string'?x.note:'',
-  source:safeURL(x.url),isNew:true
+  source:safeURL(x.url),point:x.point,plan:x.plan===true,isNew:true
  })));
 }
 async function refreshAdditions(){
- const feeds=await Promise.all(['food-additions.json','live-additions.json'].map(async file=>{
+ const feeds=await Promise.all(['food-additions.json','trip-suggestions.json','live-additions.json'].map(async file=>{
   try {const r=await fetch('./'+file,{cache:'no-cache'}); if(!r.ok) return null;const data=await r.json();return Array.isArray(data)?data.filter(x=>x&&typeof x==='object').slice(0,500):null;} catch{return null;}
  }));
- if(feeds.some(x=>x===null)) return;
- const next=JSON.stringify(feeds);
+ acceptedFeeds=feeds.map((x,i)=>x??acceptedFeeds[i]);
+ const next=JSON.stringify(acceptedFeeds);
  if(next===lastFeed)return;
- lastFeed=next;additions=feeds.flat();render();
+ lastFeed=next;additions=acceptedFeeds.flat();render();
 }
 
 const cardID=i=>'activity-'+i;
@@ -55,7 +56,7 @@ function ticket(t){
 }
 const photoLabels={'canal':'Ōtani River, Kinosaki Onsen','kiyamachi':'Kiyamachi Koji, Kinosaki Onsen','motoyu':'Motoyu hot-spring source','haruka':'HARUKA train at Kansai Airport Station','kounotori':'Kounotori limited express','kix':'Kansai Airport Terminal 1','kobe':'Meriken Park, Kobe','namba':'Osaka-Namba Station','changi':'Cactus Garden at Changi Terminal 1','kinosaki-station':'Kinosaki Onsen Station','yunosato':'Yunosato Street, Kinosaki Onsen','kannabe':'View from Mount Kannabe (not current snow conditions)','straw':'Kinosaki Straw Craft Museum','ropeway':'Kinosaki Onsen Ropeway','mandara':'Mandara-yu bathhouse','ichino':'Ichino-yu bathhouse'};
 function imageTile(x,i,d,t){
- const k=photoKey(x,d.day,i);
+ const k=x.isNew?undefined:photoKey(x,d.day,i);
  const p=photos[k];
  const q=x.imageQuery||x.where||x.name+', '+d.city+', Japan';
  const fix=!p&&x.type==='travel'&&t?.mode==='Flight'?'Flight':t?.mode;
@@ -68,7 +69,8 @@ function imageTile(x,i,d,t){
 
 function event(x,i,d){
  const t=x.isNew?null:transit[d.day]?.[i];
- const url=x.where&&!x.where.includes('→')&&!x.private?mapURL(x.where+(d.city==='Kinosaki Onsen'?', Kinosaki Onsen, Japan':'')):null;
+ const coords=Array.isArray(x.point)&&x.point.length===2&&x.point.every(Number.isFinite)?x.point.join(','):'';
+ const url=x.where&&!x.where.includes('→')&&!x.private?mapURL(coords||x.where+(d.day===21?', Kinosaki Onsen, Japan':'')):null;
  return `<li class="event ${t?'transport':''} ${x.isNew?'new-event':''}" id="${cardID(i)}" tabindex="-1">
  ${imageTile(x,i,d,t)}<div class="event-copy"><div class="event-meta"><span class="kind ${e(x.type)}">${kinds[x.type]}</span>${x.isNew?'<span class="new-label">New addition</span>':''}${!t?`<span class="clock">${e(x.at||'Flexible')}${/\d/.test(x.at||'')?' JST':''}</span>`:''}</div>
  <h4>${e(x.name)}</h4>${t?ticket(t):''}${x.note?`<p>${e(x.note)}</p>`:''}
@@ -83,15 +85,24 @@ function render(){
  const items=dayItems(d);
  const mapKey=day+'|'+lastFeed;
  const oldMap=mapKey===currentMapKey?$('.geo-atlas'):null;
+ const clockOrder=(x,i)=>{
+   const m=(x.at||'').match(/^(\d{1,2}):(\d{2})(?:\s*(am|pm))?/i);
+   if(d.day===22&&!x.plan)return 2000+i;
+   if(!m)return i<d.items.length?-100+i:1500+i;
+   let h=Number(m[1]); if(m[3])h=h%12+(m[3].toLowerCase()==='pm'?12:0);
+   return h*60+Number(m[2]);
+ };
+ const plan=items.some(x=>x.plan);
  const things=items.map((x,i)=>({x,i})).filter(({x})=>filter==='all'||x.type===filter);
+ if(plan)things.sort((a,b)=>clockOrder(a.x,a.i)-clockOrder(b.x,b.i));
  const jump=(x)=>x ? `<a href="#dec-${x.day}">${x.day<day?'←':'→'} ${x.day} Dec</a>`:'<span></span>';
  $('#days').innerHTML=itinerary.map(x=>`<a href="#dec-${x.day}" ${x.day===day?'aria-current="date"':''} aria-label="${x.weekday} ${x.day} December, ${e(x.city)}"><span>${e(x.weekday)}</span><b>${x.day}</b><small>Dec</small></a>`).join('');
  $('#dayView').innerHTML=`${oldMap?'<div class="geo-slot"></div>':mapHTML(mapView(d,m,items,transit))}${banner(d,m)}
  <div class="schedule-head"><h4>The day’s stops</h4><p>JST: Japan · SGT: Singapore<br>Transport times come from the trip plan. Check tickets for changes.</p></div>
 
- ${items.some(x=>x.isNew)?`<p class="new-key"><span aria-hidden="true"></span><button class="txtbtn" type="button" data-jump="${d.items.length}">New stops ↓</button> · Optional additions</p>`:''}
+ ${items.some(x=>x.isNew)?`<p class="new-key"><span aria-hidden="true"></span><button class="txtbtn" type="button" data-jump="${things.find(({x})=>x.isNew)?.i??d.items.length}">New stops ↓</button> · ${plan?'Suggested times in Japan; nothing is booked':'Optional additions'}</p>`:''}
  ${items.length?`<div class="controls" aria-label="Filter activities">${filters.filter(k=>k==='all'||items.some(x=>x.type===k)).map(k=>`<button type="button" data-filter="${k}" aria-pressed="${k===filter}">${kinds[k]||'All'}</button>`).join('')}</div>`:''}
- <div aria-live="polite">${things.length?`<ol class="events">${things.map(({x,i})=>event(x,i,d)).join('')}</ol>`:'<p class="empty">Nothing scheduled here in the source itinerary.</p>'}</div>
+ <div aria-live="polite">${things.length?`<ol class="events">${things.map(({x,i})=>event(x,i,d)).join('')}</ol>`:'<p class="empty">Nothing scheduled for this filter.</p>'}</div>
  <div class="bottom">${jump(itinerary[j-1])}${jump(itinerary[j+1])}</div>`;
  if(oldMap)$('.geo-slot').replaceWith(oldMap);
  else mountMap($('.geo-atlas'),mapView(d,m,items,transit),()=>itinerary.map(x=>mapView(x,maps[x.day],dayItems(x),transit)));

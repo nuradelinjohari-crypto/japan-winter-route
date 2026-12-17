@@ -287,9 +287,9 @@ export const itinerary = [
     "day": 22,
     "weekday": "Tue",
     "city": "Kinosaki Onsen",
-    "title": "An open day in the hills",
+    "title": "Izushi castle town, or snow if the slopes open",
     "tag": "Kannabe or Kinosaki",
-    "summary": "The overview suggests Kannabe. The detailed tab repeats the previous day’s Kinosaki route, so treat that as a fallback, not a second confirmed plan.",
+    "summary": "Suggested day trip: take the bus to Izushi for castle lanes, a kabuki theatre and white porcelain. Kannabe remains a snow-dependent alternative; Kinosaki is the indoor fallback.",
     "items": [
       {
         "name": "Explore the Kannabe area",
@@ -337,9 +337,9 @@ export const itinerary = [
     "day": 24,
     "weekday": "Thu",
     "city": "Kobe",
-    "title": "Kobe, at your own pace",
+    "title": "Arima Onsen village",
     "tag": "Open day",
-    "summary": "No activities are listed in the sheet for this date.",
+    "summary": "A Christmas Eve day trip to a hot-spring village, with old shopfronts, a mechanical toy museum and a footbath before returning to Kobe.",
     "items": []
   },
   {
@@ -348,7 +348,7 @@ export const itinerary = [
     "city": "Kobe",
     "title": "Christmas Day in Kobe",
     "tag": "Open day",
-    "summary": "No activities are listed in the sheet for this date.",
+    "summary": "Japanese carpentry, shopping arcades, halal ramen and a Christmas waterfront show if the weather cooperates.",
     "items": []
   },
   {
@@ -371,7 +371,7 @@ export const itinerary = [
         "at": "Afternoon",
         "type": "travel",
         "where": "Osaka-Namba Station",
-        "note": "No separate afternoon activities are listed."
+        "note": "After arriving, the suggested Namba-to-Dotonbori loop starts with Namba Parks. Shift it if the train runs late."
       }
     ]
   },
@@ -379,9 +379,9 @@ export const itinerary = [
     "day": 27,
     "weekday": "Sun",
     "city": "Osaka",
-    "title": "A free day in Osaka",
+    "title": "Osaka Castle, seafood & kitchenware",
     "tag": "Open day",
-    "summary": "No activities are listed in the sheet for this date.",
+    "summary": "Castle and moat in the morning, then Kuromon Market, a cookware arcade and halal ramen before an early night.",
     "items": []
   },
   {

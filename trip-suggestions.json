@@ -1,0 +1,430 @@
+[
+  {
+    "date": "2026-12-22",
+    "at": "09:30",
+    "type": "travel",
+    "title": "Train and bus to Izushi via Toyooka",
+    "where": "Kinosaki Onsen Station",
+    "note": "Be at Kinosaki Onsen Station by 09:30. The JR local is 09:53 → 10:05 Toyooka, followed by the 10:35 Zentan bus → about 11:05 Izushi. Allow 30 minutes for the transfer. Check the bus bay and service on the day, and carry yen cash for the bus.",
+    "url": "https://timetable.jr-odekake.net/train-timetable/241271?date=20261202",
+    "point": [
+      35.6237486,
+      134.813416
+    ],
+    "plan": true
+  },
+  {
+    "date": "2026-12-22",
+    "at": "11:15",
+    "type": "see",
+    "title": "Shinkoro clock tower & castle lanes",
+    "where": "Shinkoro Clock Tower, Izushi",
+    "note": "Start at the clock tower and the castle base. Browse the old lanes and go up to the red torii only if the steps are dry. The lower streets are enough for the visit.",
+    "url": "https://www.izushi.co.jp/en/spmap/",
+    "plan": true,
+    "point": [
+      35.46216,
+      134.87434
+    ]
+  },
+  {
+    "date": "2026-12-22",
+    "at": "12:00",
+    "type": "food",
+    "title": "Sara soba, or bring lunch",
+    "where": "Tojo Soba, Izushi",
+    "note": "The town’s signature soba arrives on little plates. This shop is not halal-certified. Confirm the broth and dipping sauce are suitable, including no cooking sake or mirin; bring lunch if ingredients can’t be confirmed.",
+    "url": "https://tojousoba.com/2026/12/02/5073/",
+    "plan": true
+  },
+  {
+    "date": "2026-12-22",
+    "at": "13:10",
+    "type": "see",
+    "title": "Eirakukan kabuki theatre",
+    "where": "Izushi Eirakukan Theatre",
+    "note": "See the 1901 theatre and its revolving stage if tours are running. If a performance closes the tour, use the Kiyonaga Itoh Museum of Art instead, normally open Tuesday.",
+    "url": "https://visitkinosaki.com/things-to-do/izushi-kabuki-theatre/",
+    "plan": true,
+    "point": [
+      35.46192,
+      134.87156
+    ]
+  },
+  {
+    "date": "2026-12-22",
+    "at": "14:00",
+    "type": "see",
+    "title": "Karoyashiki samurai residence",
+    "where": "Karoyashiki, Izushi",
+    "note": "A small historic house with a concealed stair. Skip the steps if you’d rather, then browse the nearby shops.",
+    "url": "https://www.izushi.co.jp/en/spmap/",
+    "plan": true,
+    "point": [
+      35.46185,
+      134.8732
+    ]
+  },
+  {
+    "date": "2026-12-22",
+    "at": "14:40",
+    "type": "shop",
+    "title": "Izushi-yaki white porcelain",
+    "where": "Ueda Pottery, Izushi",
+    "note": "Look for locally made porcelain and small pieces that are easy to take home. Leave time to get back to the bus stop.",
+    "url": "https://www.izushi.co.jp/izushiyaki/ueda/",
+    "plan": true,
+    "point": [
+      35.46248,
+      134.87253
+    ]
+  },
+  {
+    "date": "2026-12-22",
+    "at": "16:05",
+    "type": "travel",
+    "title": "Return to Kinosaki via Toyooka",
+    "where": "Izushi Zentan Bus Terminal",
+    "note": "Regular weekday bus 16:05 Izushi → 16:30 Toyooka. The 17:29 JR local is due into Kinosaki Onsen at 17:40. That leaves nearly an hour to change; check JR and the bus again on the day. Keep dinner flexible.",
+    "url": "https://www.city.toyooka.lg.jp/1019810/1019834/1019848/1037876/1038900/1038908.html",
+    "plan": true
+  },
+  {
+    "date": "2026-12-23",
+    "at": "18:00",
+    "type": "food",
+    "title": "Halal ramen after the train",
+    "where": "Honolu PREMIER Kobe, Shimoyamate-dori",
+    "note": "An easy arrival-night dinner near Sannomiya. The restaurant says its whole menu is halal and offers vegan ramen. Skip the extra walking if the train is late.",
+    "url": "https://honolu-kobe.com/en/faq/",
+    "point": [
+      34.6934722,
+      135.1904553
+    ],
+    "plan": true
+  },
+  {
+    "date": "2026-12-24",
+    "at": "09:30",
+    "type": "travel",
+    "title": "Subway and local train to Arima Onsen",
+    "where": "Kobe Municipal Subway Sannomiya Station",
+    "note": "Take the subway toward Tanigami, change to Kobe Electric Railway toward Arimaguchi and transfer to the short Arima Onsen branch. Allow roughly 45–60 minutes including changes. No reservation assumed.",
+    "url": "https://www.arima-onsen.com/access/hyogo/",
+    "point": [
+      34.6948605,
+      135.1950871
+    ],
+    "plan": true
+  },
+  {
+    "date": "2026-12-24",
+    "at": "10:30",
+    "type": "shop",
+    "title": "Yumotozaka lanes & local rice crackers",
+    "where": "Mitsumori Honpo, Arima Onsen",
+    "note": "Take the old timber-lined lane slowly. The traditional tansan crackers are a small souvenir; check ingredients before buying.",
+    "url": "https://visit.arima-onsen.com/directory/shop/mitsumori-honpo/",
+    "point": [
+      34.796727,
+      135.248261
+    ],
+    "plan": true
+  },
+  {
+    "date": "2026-12-24",
+    "at": "11:00",
+    "type": "see",
+    "title": "Arima Toys & Automata Museum",
+    "where": "Arima Toys & Automata Museum",
+    "note": "A warm indoor stop for working mechanical toys and miniature worlds. The museum lists 10:00–17:00 on this date; adult admission ¥1,000.",
+    "url": "https://arima-toys.jp/en/arima-toy-museum/",
+    "point": [
+      34.79704,
+      135.2479
+    ],
+    "plan": true
+  },
+  {
+    "date": "2026-12-24",
+    "at": "12:30",
+    "type": "food",
+    "title": "Awaji seafood rice or a packed lunch",
+    "where": "Kamameshi Kutsurogiya, Arima Onsen",
+    "note": "Sea bream and octopus rice is the local lunch idea. Walk-in only, can sell out, and not halal-certified. Ask about broth, cooking sake and mirin; bring lunch or eat back in Kobe if uncertain.",
+    "url": "https://www.arima-onsen.com/pickup/12/1294/",
+    "plan": true
+  },
+  {
+    "date": "2026-12-24",
+    "at": "13:45",
+    "type": "see",
+    "title": "Kin no Yu footbath & village pause",
+    "where": "Kin no Yu, Arima Onsen",
+    "note": "Try the outdoor footbath if open, or grab a warm drink instead. The public bath is optional and separate.",
+    "url": "https://www.feel-kobe.jp/en/attractions/detail_1089.html",
+    "point": [
+      34.79679,
+      135.2479
+    ],
+    "plan": true
+  },
+  {
+    "date": "2026-12-24",
+    "at": "15:00",
+    "type": "travel",
+    "title": "Back to Sannomiya",
+    "where": "Arima Onsen Station",
+    "note": "Reverse the train route via Arimaguchi and Tanigami. If the family wants to keep going, the Nunobiki ropeway Christmas market is an optional Shin-Kobe stop in clear weather.",
+    "url": "https://www.arima-onsen.com/access/hyogo/",
+    "point": [
+      34.799321,
+      135.245969
+    ],
+    "plan": true
+  },
+  {
+    "date": "2026-12-24",
+    "at": "17:30",
+    "type": "food",
+    "title": "Easy halal dinner in central Kobe",
+    "where": "Honolu PREMIER Kobe, Shimoyamate-dori",
+    "note": "An easy fallback if lunch was light or the weather turns. If you already ate here on arrival, use it as a backup rather than another fixed stop.",
+    "url": "https://honolu-kobe.com/en/faq/",
+    "point": [
+      34.6934722,
+      135.1904553
+    ],
+    "plan": true
+  },
+  {
+    "date": "2026-12-25",
+    "at": "09:45",
+    "type": "see",
+    "title": "Takenaka Carpentry Tools Museum",
+    "where": "Takenaka Carpentry Tools Museum, Kobe",
+    "note": "One subway stop from Sannomiya to Shin-Kobe, then about three minutes on foot. A beautiful timber building with Japanese joinery and tools; its year-end closure starts 26 Dec.",
+    "url": "https://www.dougukan.jp/access?lang=en",
+    "point": [
+      34.70685,
+      135.1975
+    ],
+    "plan": true
+  },
+  {
+    "date": "2026-12-25",
+    "at": "12:00",
+    "type": "food",
+    "title": "Halal or vegan ramen at Honolu",
+    "where": "Honolu PREMIER Kobe, Shimoyamate-dori",
+    "note": "Return to Sannomiya for a warm lunch. The restaurant says the whole menu is halal; vegan ramen is available.",
+    "url": "https://honolu-kobe.com/en/faq/",
+    "point": [
+      34.6934722,
+      135.1904553
+    ],
+    "plan": true
+  },
+  {
+    "date": "2026-12-25",
+    "at": "13:30",
+    "type": "shop",
+    "title": "Motomachi arcade & Chinatown",
+    "where": "Kobe Motomachi Shopping Street, east entrance",
+    "note": "Browse the covered shopping street and Nankinmachi. Treat Chinatown as a browsing stop unless a stall can confirm the food meets your requirements.",
+    "url": "https://www.feel-kobe.jp/en/attractions/detail_1049.html",
+    "point": [
+      34.688885,
+      135.189582
+    ],
+    "plan": true
+  },
+  {
+    "date": "2026-12-25",
+    "at": "15:45",
+    "type": "shop",
+    "title": "Harborland umie & MOSAIC",
+    "where": "Kobe Harborland umie MOSAIC",
+    "note": "Use the indoor mall for shopping and a seated break, then step out to the waterfront if dry. Walk from Motomachi or use a short taxi if the group is tired.",
+    "url": "https://umie.jp/lp/christmas2026/",
+    "point": [
+      34.67942,
+      135.1828
+    ],
+    "plan": true
+  },
+  {
+    "date": "2026-12-25",
+    "at": "17:30",
+    "type": "food",
+    "title": "Early dinner before the waterfront show",
+    "where": "RAJA Indian Restaurant, Kobe Motomachi",
+    "note": "The restaurant advertises halal and vegetarian dishes; confirm the specific dish. Eat early so you aren’t looking for dinner after the crowds arrive.",
+    "url": "https://www.raja-kobe.com/",
+    "plan": true
+  },
+  {
+    "date": "2026-12-25",
+    "at": "19:10",
+    "type": "see",
+    "title": "Meriken Park Christmas drones & fireworks",
+    "where": "Meriken Park, Kobe",
+    "note": "Arrive around 19:10. The organizer lists drones at 19:45 and fireworks around 20:00, weather permitting. Free to watch; check same-day notices. Return on foot toward Motomachi for JR/Hanshin, or wait out the crowds for a taxi.",
+    "url": "https://kobemerikenxmas.com/",
+    "point": [
+      34.68214,
+      135.1887
+    ],
+    "plan": true
+  },
+  {
+    "date": "2026-12-26",
+    "at": "14:30",
+    "type": "shop",
+    "title": "Namba Parks rooftop garden & shopping",
+    "where": "Namba Parks, Osaka",
+    "note": "Start here after arriving. Use lifts up to the garden if dry; the shopping floors are an easy wet-weather alternative.",
+    "url": "https://nambaparks.com/garden",
+    "point": [
+      34.66168,
+      135.50195
+    ],
+    "plan": true
+  },
+  {
+    "date": "2026-12-26",
+    "at": "15:45",
+    "type": "see",
+    "title": "Hozenji alley & the Glico sign",
+    "where": "Hozenji Temple, Osaka",
+    "note": "Walk about 10–15 minutes to the temple alley, then continue to Ebisubashi Bridge for the classic canal photo.",
+    "url": "https://www.osaka-info.jp/en/spot/hozenji-yokocho/",
+    "point": [
+      34.66787,
+      135.5026
+    ],
+    "plan": true
+  },
+  {
+    "date": "2026-12-26",
+    "at": "16:30",
+    "type": "shop",
+    "title": "Shinsaibashi-suji shopping arcade",
+    "where": "Shinsaibashi-suji Shopping Street, Osaka",
+    "note": "A covered arcade for clothes, cosmetics and a seated break. Walk back toward Dotonbori for the burger dinner.",
+    "url": "https://osaka-info.jp/en/spot/shinsaibashi-suji-shopping-street/",
+    "point": [
+      34.67422,
+      135.50137
+    ],
+    "plan": true
+  },
+  {
+    "date": "2026-12-26",
+    "at": "19:15",
+    "type": "see",
+    "title": "Midosuji winter lights",
+    "where": "Shinsaibashi, Osaka",
+    "note": "Stroll only the Shinsaibashi-to-Namba stretch rather than the whole avenue. The official season runs through 31 Dec; if the group is tired, use the Namba Parks light displays instead.",
+    "url": "https://hikari-kyoen.com/en/core/midosuji/",
+    "point": [
+      34.67422,
+      135.50137
+    ],
+    "plan": true
+  },
+  {
+    "date": "2026-12-27",
+    "at": "09:00",
+    "type": "travel",
+    "title": "Metro from Namba to the castle",
+    "where": "Namba Station, Osaka Metro",
+    "note": "Take the Midosuji Line to Hommachi, then the Chuo Line to Tanimachi 4-chome. Allow 35–45 minutes including the walk from the station.",
+    "url": "https://subway.osakametro.co.jp/guide/page/osakametro_routemap_d/routemap_2025.pdf",
+    "point": [
+      34.6671813,
+      135.4977756
+    ],
+    "plan": true
+  },
+  {
+    "date": "2026-12-27",
+    "at": "09:45",
+    "type": "see",
+    "title": "Osaka Castle & moat",
+    "where": "Osaka Castle Museum",
+    "note": "27 Dec is the last opening before the year-end museum closure starts on 28 Dec. Grounds and moat are an easier option than the tower; museum admission is listed at ¥1,200 for adults.",
+    "url": "https://www.osakacastle.net/pdf/leaflet/english_202604.pdf",
+    "point": [
+      34.68749,
+      135.52589
+    ],
+    "plan": true
+  },
+  {
+    "date": "2026-12-27",
+    "at": "11:15",
+    "type": "travel",
+    "title": "Metro to Kuromon Market",
+    "where": "Tanimachi 4-chome Station, Osaka",
+    "note": "Take Chuo to Sakaisuji-Hommachi, change to Sakaisuji toward Nippombashi, then use exit 10 for Kuromon.",
+    "url": "https://subway.osakametro.co.jp/guide/page/osakametro_routemap_d/routemap_2025.pdf",
+    "plan": true
+  },
+  {
+    "date": "2026-12-27",
+    "at": "12:00",
+    "type": "food",
+    "title": "Kuromon Market seafood lunch",
+    "where": "Kuromon Ichiba Market, Osaka",
+    "note": "Try Sengyo Yamacho for grilled or steamed seafood. It also sells beef and isn’t halal-certified. Ask for plain salt and no cooking sake, mirin or sauces; check shared preparation if that matters to you.",
+    "url": "https://kuromon.com/en/yamacho/",
+    "point": [
+      34.66627,
+      135.50704
+    ],
+    "plan": true
+  },
+  {
+    "date": "2026-12-27",
+    "at": "13:30",
+    "type": "shop",
+    "title": "Doguyasuji cookware & food replicas",
+    "where": "Sennichimae Doguyasuji Shopping Street, Osaka",
+    "note": "A short walk from Kuromon for Japanese bowls, knives and kitchen tools. Optional 30–45 minute Design Pocket workshop: make two non-edible takoyaki magnets or keychains; ask for a same-day place or reserve directly.",
+    "url": "https://www.designpocket.net/experience",
+    "point": [
+      34.66398,
+      135.50349
+    ],
+    "plan": true
+  },
+  {
+    "date": "2026-12-27",
+    "at": "15:00",
+    "type": "see",
+    "title": "Giant lion at Namba Yasaka Shrine",
+    "where": "Namba Yasaka Shrine, Osaka",
+    "note": "A quick photo stop at the lion-head hall. Gates normally close at 17:00; skip it in rain and take a warm break near Namba instead.",
+    "url": "https://osaka-info.jp/en/spot/nanbayasakajinja/",
+    "point": [
+      34.66139,
+      135.49674
+    ],
+    "plan": true
+  },
+  {
+    "date": "2026-12-27",
+    "at": "17:45",
+    "type": "food",
+    "title": "Halal chicken ramen in Namba",
+    "where": "Halal Ramen Honolu Namba, Osaka",
+    "note": "A short walk from the shrine. The restaurant says it uses no pork or alcohol ingredients and separates utensils from non-halal food. Verify irregular opening on the day, then head back early for the morning taxi.",
+    "url": "https://www.halalramen-honolu.net/halal/",
+    "point": [
+      34.662369,
+      135.4956416
+    ],
+    "plan": true
+  }
+]

@@ -70,7 +70,7 @@ function eventPhoto(x,i,d,guide){
  if(!img)return '';
  const source=safeURL(p.url);
  const license=safeURL(p.licenseUrl);
- return `<figure class="event-photo guide-photo"><img src="${e(img)}" width="320" height="190" alt="${e(p.alt)}" loading="lazy" decoding="async" referrerpolicy="no-referrer"><figcaption>${source?renderLink(source,p.credit||'Photo source'):e(p.credit||'')}${license?renderLink(license,'Licence'):''}</figcaption></figure>`;
+ return `<figure class="event-photo guide-photo"><img src="${e(img)}" width="320" height="190" alt="${e(p.alt)}" loading="lazy" decoding="async" referrerpolicy="no-referrer"><figcaption>${/regional|not confirmed/i.test(p.alt)?`<span>${e(p.alt)}</span>`:}${source?renderLink(source,p.credit||'Photo source'):e(p.credit||'')}${license?renderLink(license,'Licence'):''}</figcaption></figure>`;
 }
 const guideIcons={
  google:'<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285f4" d="M21.6 12.2c0-.7-.1-1.4-.2-2.1H12v4h5.4a4.6 4.6 0 0 1-2 3v2.6h3.3c1.9-1.8 2.9-4.3 2.9-7.5Z"/><path fill="#34a853" d="M12 22c2.7 0 5-.9 6.7-2.4l-3.3-2.6c-.9.6-2.1 1-3.4 1-2.6 0-4.8-1.8-5.6-4.1H3v2.6A10 10 0 0 0 12 22Z"/><path fill="#fbbc05" d="M6.4 13.9a6 6 0 0 1 0-3.8V7.5H3a10 10 0 0 0 0 9l3.4-2.6Z"/><path fill="#ea4335" d="M12 6c1.5 0 2.8.5 3.8 1.5l2.9-2.8A9.7 9.7 0 0 0 12 2a10 10 0 0 0-9 5.5l3.4 2.6C7.2 7.7 9.4 6 12 6Z"/></svg>',
@@ -88,9 +88,10 @@ function eventGuide(x,i,d,t){
  const q=guide.googleQuery||x.imageQuery||[x.name,x.where||d.city,'Japan'].filter(Boolean).join(', ');
  const review=safeURL(guide.reviewUrl);
  const video=safeURL(guide.video?.url);
+ const gallery=safeURL(guide.galleryUrl);
  const why=guide.description||x.note;
- const keepNote=guide.description&&x.note&&/halal|reservation|mirin|alcohol|sake|diet|book|closed|closure|confirm|cancel|opening|weather|snow|cash|verify|last train|check/i.test(x.note);
- const links=x.private?'':`<div class="guide-links" aria-label="Explore this stop">${guideLink(search(q),'google','Google')}${review?guideLink(review,'reviews','Reviews'):''}${!photo?guideLink(findImages(q),'photos','Photos'):''}${video?guideLink(video,'video',guide.video.label||'Watch on YouTube'):''}</div>`;
+ const keepNote=guide.description&&x.note&&/halal|reservation|mirin|alcohol|sake|diet|book|closed|closure|confirm|cancel|opening|last entry|stairs|weather|snow|cash|verify|last train|check/i.test(x.note);
+ const links=x.private?'':`<div class="guide-links" aria-label="Explore this stop">${guideLink(search(q),'google','Google')}${review?guideLink(review,'reviews','Reviews'):''}${gallery?guideLink(gallery,'photos','Venue photos'):!photo?guideLink(findImages(q),'photos','Photos'):''}${video?guideLink(video,'video',guide.video.label||'Watch on YouTube'):''}</div>`;
  return {photo,why,keepNote,links};
 }
 

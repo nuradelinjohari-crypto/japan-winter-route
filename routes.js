@@ -28,9 +28,9 @@ export const transit={
  0:{from:'03:05',to:'10:15',fromZone:'SGT',toZone:'JST',mode:'Flight',fromPlace:'Changi T1',toPlace:'Kansai T1'},
  1:{from:'12:14',to:'13:06',fromZone:'JST',toZone:'JST',mode:'HARUKA 22',fromPlace:'Kansai Airport',toPlace:'Shin-Osaka'},
  2:{from:'14:05',to:'16:50',fromZone:'JST',toZone:'JST',mode:'Kounotori 13',fromPlace:'Shin-Osaka',toPlace:'Kinosaki Onsen'},
- 3:{from:'17:00',fromZone:'JST',mode:'Shuttle · target time',fromPlace:'Kinosaki Onsen Station'}
+ 3:{from:'After arrival',mode:'Free check-in shuttle',fromPlace:'Kinosaki Onsen Station',toPlace:'Nishimuraya Hotel Shogetsutei',detail:'Station arrivals 12:51–18:00 JST'}
 },
-23:{0:{from:'14:14',to:'16:46',fromZone:'JST',toZone:'JST',mode:'Train',fromPlace:'Kinosaki Onsen',toPlace:'Sannomiya'}},
+23:{0:{from:'14:14',to:'16:46',fromZone:'JST',toZone:'JST',mode:'HAMAKAZE 4',fromPlace:'Kinosaki Onsen',toPlace:'JR Sannomiya'}},
 26:{0:{from:'Around noon',mode:'Hanshin Rapid Express',fromPlace:'Kobe-Sannomiya → Osaka-Namba',detail:'No fixed train in the sheet · allow 40–45 min'}},
 28:{
  0:{from:'07:00',fromZone:'JST',mode:'Taxi · target time',fromPlace:'Osaka → Kansai T1',detail:'Allow 50–65 min'},

@@ -19,7 +19,7 @@ export const itinerary = [
         "at": "12:14 pm",
         "type": "travel",
         "where": "Kansai International Airport",
-        "note": "From T1 arrivals, take the lift or escalator to 2F and cross to Kansai-airport Station. Use the blue JR gates, not Nankai. Show JR both bookings or vouchers before entering; confirm which trains and seats they cover. Board HARUKA 22 (はるか22号) toward Kyoto (京都). Get off at Shin-Osaka (新大阪), one stop after Osaka. If you miss it, HARUKA 24 leaves at 12:44 and reaches Shin-Osaka at 13:36, leaving 29 minutes to transfer on the timetable. If either leg is missed, ask JR to rebook the connection before boarding.",
+        "note": "From T1 arrivals, take the lift or escalator to 2F and cross to Kansai-airport Station. Use the blue JR gates, not Nankai. These two trains are booked separately. Before entering, collect both sets of tickets at JR if still needed; have the confirmations, passports and original payment card ready. Board HARUKA 22 (はるか22号) toward Kyoto (京都). Get off at Shin-Osaka (新大阪), one stop after Osaka. If you miss it, HARUKA 24 leaves at 12:44 and reaches Shin-Osaka at 13:36, leaving 29 minutes to transfer on the timetable. If you miss your reserved train, ask JR what your ticket allows before boarding a different train.",
         "source": "https://www.westjr.co.jp/global/en/howto/guide/movie01.html"
       },
       {
@@ -27,7 +27,7 @@ export const itinerary = [
         "at": "2:05 pm",
         "type": "travel",
         "where": "Kinosaki Onsen Station",
-        "note": "Stay inside JR and follow Conventional Lines (在来線), not Shinkansen. Check the departure board for 14:05 KOUNOTORI 13 (こうのとり13号) to Kinosaki Onsen (城崎温泉), scheduled platform 10. Match the destination as well as the train number: some Kounotori trains end at Fukuchiyama. All seats are reserved; use the car and seat on your ticket. Stay aboard this direct service until Kinosaki Onsen at 16:50.",
+        "note": "Stay inside JR and follow Conventional Lines (在来線), not Shinkansen. Check the departure board for 14:05 KOUNOTORI 13 (こうのとり13号) to Kinosaki Onsen (城崎温泉), scheduled platform 10. Match the destination as well as the train number: some Kounotori trains end at Fukuchiyama. All seats are reserved. Line up at the car marker and use the seat shown on your ticket. Stay aboard this direct service until Kinosaki Onsen at 16:50.",
         "source": "https://timetable.jr-odekake.net/station-timetable/2815076002?date=20261220"
       },
       {

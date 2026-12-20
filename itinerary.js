@@ -5,7 +5,7 @@ export const itinerary = [
     "city": "Kinosaki Onsen",
     "title": "Into the hot-spring town",
     "tag": "Singapore → Kansai → Kinosaki",
-    "summary": "From Kansai Airport, change trains at Shin-Osaka, then follow the canal into town.",
+    "summary": "Kansai Airport → Shin-Osaka → Kinosaki Onsen. Open the train stops below for the signs to follow and what to do if you miss a connection.",
     "items": [
       {
         "name": "Fly to Kansai",
@@ -16,25 +16,28 @@ export const itinerary = [
       },
       {
         "name": "HARUKA to Shin-Osaka",
-        "at": "Midday",
+        "at": "12:14 pm",
         "type": "travel",
         "where": "Kansai International Airport",
-        "note": "Change at Shin-Osaka for the Kounotori limited express."
+        "note": "From T1 arrivals, take the lift or escalator to 2F and cross to Kansai-airport Station. Use the blue JR gates, not Nankai. Show JR both bookings or vouchers before entering; confirm which trains and seats they cover. Board HARUKA 22 (はるか22号) toward Kyoto (京都). Get off at Shin-Osaka (新大阪), one stop after Osaka. If you miss it, HARUKA 24 leaves at 12:44 and reaches Shin-Osaka at 13:36, leaving 29 minutes to transfer on the timetable. If either leg is missed, ask JR to rebook the connection before boarding.",
+        "source": "https://www.westjr.co.jp/global/en/howto/guide/movie01.html"
       },
       {
         "name": "Kounotori to Kinosaki Onsen",
-        "at": "Afternoon",
+        "at": "2:05 pm",
         "type": "travel",
         "where": "Kinosaki Onsen Station",
-        "note": "On arrival, check the local accommodation shuttle."
+        "note": "Stay inside JR and follow Conventional Lines (在来線), not Shinkansen. Check the departure board for 14:05 KOUNOTORI 13 (こうのとり13号) to Kinosaki Onsen (城崎温泉), scheduled platform 10. Match the destination as well as the train number: some Kounotori trains end at Fukuchiyama. All seats are reserved; use the car and seat on your ticket. Stay aboard this direct service until Kinosaki Onsen at 16:50.",
+        "source": "https://timetable.jr-odekake.net/station-timetable/2815076002?date=20261220"
       },
       {
         "name": "Station shuttle",
-        "at": "5:00 pm",
+        "at": "After arrival",
         "where": "Kinosaki Onsen Station",
         "type": "travel",
-        "note": "Planned pickup after arrival; confirm with the accommodation.",
-        "private": false
+        "note": "Look for the check-in shuttle staff outside Kinosaki Onsen Station and show 「西村屋ホテル招月庭」 (Nishimuraya Hotel Shogetsutei). The free shuttle serves station arrivals 12:51–18:00; there is no fixed 17:00 pickup. If arriving close to 18:00 or later, call +81 796 32 3535 and ask about a taxi if needed.",
+        "private": false,
+        "source": "https://www.nishimuraya.ne.jp/shogetsu/en/access/"
       },
       {
         "name": "Kiyamachi Street",
@@ -319,10 +322,10 @@ export const itinerary = [
     "items": [
       {
         "name": "Train to Kobe",
-        "at": "Afternoon",
+        "at": "2:14 pm",
         "type": "travel",
         "where": "Kinosaki Onsen Station → Sannomiya",
-        "note": "Private travel details are kept in the source itinerary."
+        "note": "Board the direct limited express HAMAKAZE 4 (はまかぜ4号) toward Osaka (大阪), then get off at JR Sannomiya (三ノ宮) at 16:46. Follow the station board for the platform and use the car and seats shown on your ticket. No booking details are displayed here."
       },
       {
         "name": "Arrive in Sannomiya",

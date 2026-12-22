@@ -1,0 +1,118 @@
+
+/* KANSAI '26 // cabinet 01. The route and data remain unchanged. */
+.arcade-switch{min-height:38px;padding:6px 9px;color:inherit;background:transparent;border:1px solid currentColor;font:700 11px ui-monospace,monospace;cursor:pointer;white-space:nowrap}
+#arcade-city,.arcade-hud{display:none}
+html.arcade{--ink:#e9e8f5;--muted:#bfc4d6;--bg:#14152d;--line:#485c8c;--dark:#20315b;--coral:#ffb34d;--display:ui-monospace,SFMono-Regular,monospace;--mono:ui-monospace,SFMono-Regular,monospace;color-scheme:dark}
+html.arcade body{background:#111329;color:#f4f3ff;font-family:ui-monospace,SFMono-Regular,Consolas,monospace}
+html.arcade body::before{background:none;filter:none;inset:0}
+html.arcade #arcade-city{display:block;position:fixed;inset:0;width:100%;height:100%;image-rendering:pixelated;z-index:-1;pointer-events:none}
+html.arcade .arcade-hud{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:10px;color:#a6f9df;letter-spacing:.04em;font-weight:700}
+html.arcade .top{background:#10142aee;color:#a6f9df;border-bottom:3px solid #f6a44f;text-shadow:none}
+html.arcade .top .brand span{color:#ffb34d}
+html.arcade .topline>a{color:#f9e8bb}
+html.arcade .arcade-switch{color:#10142a;background:#ffbd59;border:2px solid #fff0a0;box-shadow:3px 3px 0 #9a4f63}
+html.arcade .hero{padding-block:24px 12px;background:none}
+html.arcade .hero-grid{gap:18px}
+html.arcade .hero .intro{background:#141931ed;border:3px solid #6de4d5;box-shadow:6px 6px 0 #431e4c;padding:20px}
+html.arcade .intro h1{color:#ffcc65;font:900 clamp(44px,6.8vw,94px)/.92 var(--display);letter-spacing:-.075em;text-transform:uppercase;text-shadow:3px 3px #f16c48,6px 6px #631c51;transform:skew(-5deg)}
+html.arcade .journal-mark{color:#ff956a;font:900 18px var(--mono);letter-spacing:.18em}
+html.arcade .intro .overline,html.arcade .intro>p:not(.overline){color:#e2e6f7}
+html.arcade .route a{color:#8cf9dd;padding:.18em .4em;border:1px solid #4a807c;text-decoration:none}
+html.arcade .route a:hover{background:#8cf9dd;color:#112638}
+html.arcade .hero .frontispiece{border:3px solid #ffb85e;background:#1d2340;box-shadow:6px 6px 0 #431e4c}
+html.arcade .frontispiece-photo::after{background:repeating-linear-gradient(0deg,#15112e55 0 1px,transparent 1px 4px)}
+html.arcade .hero .frontispiece figcaption,html.arcade .hero figcaption{background:#182138;color:#b4f5e5}
+html.arcade .evening-hall{height:26px;background:#11152ce6;border-block:1px dashed #5a9b9a}
+html.arcade .evening-crane{display:none}
+html.arcade .evening-hall .arcade-hud{height:100%}
+html.arcade .sec-head{color:#ffcd68;text-shadow:2px 2px #532743;border-color:#6ee9d2}
+html.arcade .sec-head h2{font:900 clamp(23px,4.8vw,48px)/1.08 var(--mono);letter-spacing:-.06em;text-transform:uppercase}
+html.arcade .sec-head p,html.arcade .sec-head a,html.arcade .bottom a{color:#eafaff;text-shadow:1px 1px #111329}
+html.arcade .rail{gap:3px;border:2px solid #4db9b5;background:#112036;padding:3px}
+html.arcade .rail a{background:#212b47;color:#d6e9f2;font-family:var(--mono);border:1px solid #344b66}
+html.arcade .rail a:hover{background:#344f65;color:#fff}
+html.arcade .rail a[aria-current=date]{background:#ffcc65;color:#1c2440;box-shadow:inset 0 -4px #d86e57;font-weight:900}
+html.arcade .rail b{font:900 22px/1 var(--mono)}
+html.arcade .day-workspace{color:#f4f3ff;gap:8px}
+html.arcade .day-workspace .geo-atlas,html.arcade .timeline-pocket{border:2px solid #69e3ce;border-radius:0;background:#182240;color:#f4f3ff;box-shadow:4px 4px 0 #402453}
+html.arcade .day-workspace .atlas-head,html.arcade .timeline-head{background:#151d35;color:#a6f9df;border-bottom:2px solid #45677f}
+html.arcade .atlas-head h4,html.arcade .timeline-head h4{font:900 16px/1.15 var(--mono);color:#a6f9df;letter-spacing:0}
+html.arcade .atlas-head h4::before{content:"> ";color:#ffbd59}
+html.arcade .timeline-head h4::before{content:"// ";color:#ffbd59}
+html.arcade .timeline-head p{color:#bdcbe1}
+html.arcade .timeline-head select,html.arcade .geo-menu-button,html.arcade .geo-drawer button,html.arcade .geo-actions button{border:1px solid #709ba1;border-radius:0;background:#253953;color:#f5f7ff;font-family:var(--mono)}
+html.arcade .geo-drawer button[aria-pressed=true],html.arcade .geo-layer [aria-pressed=true]{background:#ffcc65;color:#17223d;border-color:#ffcc65}
+html.arcade .timeline-start,html.arcade .timeline-footnote{background:#23334e;color:#b9d7df;border-color:#537389}
+html.arcade .timeline-start span{color:#fff2ae}
+html.arcade .timeline-pocket .event{background:#1a2844;color:#f2f4ff;border-color:#395174}
+html.arcade .timeline-pocket .event:nth-child(even){background:#1d304c}
+html.arcade .timeline-entry>summary:hover,html.arcade .timeline-entry[open]>summary{background:#345364}
+html.arcade .timeline-entry .clock{color:#9cf8d9;font-family:var(--mono)}
+html.arcade .timeline-name strong{font-family:system-ui,sans-serif;font-weight:760;color:inherit}
+html.arcade .timeline-name small,html.arcade .timeline-caret{color:#b8ccdd}
+html.arcade .timeline-detail p,html.arcade .timeline-detail .guide-caveat{color:#e0e8f4;font-family:system-ui,sans-serif}
+html.arcade .timeline-detail .guide-links .guide-link,html.arcade .timeline-detail a.pin{color:#9cf8d9}
+html.arcade .timeline-pocket .event.new-event{background:#ffe5a0;color:#262338;box-shadow:inset 5px 0 #ff9550}
+html.arcade .timeline-pocket .event.new-event summary:hover,html.arcade .timeline-pocket .event.new-event .timeline-entry[open]>summary{background:#ffd479}
+html.arcade .new-event .clock,html.arcade .new-event .timeline-name small,html.arcade .new-event .timeline-caret,html.arcade .new-event .timeline-detail p,html.arcade .new-event .timeline-detail .guide-links .guide-link,html.arcade .new-event .timeline-detail a.pin{color:#563624}
+html.arcade .timeline-detail .guide-photo{border:2px solid #6e9d9d;border-radius:0;background:#18243d}
+html.arcade .timeline-detail .guide-photo figcaption{color:#def1eb;background:#18243d}
+html.arcade .ticket{background:#122038;color:#ecf5ff;border-left-color:#ffbb64}
+html.arcade .ticket-end strong{color:#ffcc65}
+html.arcade .ticket-label,html.arcade .ticket-detail{color:#b4d1dd}
+html.arcade .geo-pin{border-radius:2px;background:#922f59;color:white;border-color:#fff0a0;box-shadow:2px 2px 0 #18243c}
+html.arcade .geo-pin-new{background:#ffcc65;color:#20253c}
+html.arcade .geo-atlas .geo-pin.geo-pin-active{background:#137f75;border-color:#ebffb5;box-shadow:0 0 0 3px #0f534b}
+html.arcade .geo-popup{color:#24344a}
+html.arcade .geo-popup button{color:#24344a}
+html.arcade .geo-drawer{background:#19253f;color:#eef3ff;border-left:3px solid #69e3ce}
+html.arcade .geo-drawer>header,html.arcade .geo-drawer-nav{background:#152038;color:#a6f9df;border-color:#527184}
+html.arcade .geo-selected{background:#283b56;color:#eff5ff;border-color:#536c84}
+html.arcade .geo-stop{border-color:#567089;color:#edf5ff}
+html.arcade .geo-stop span{color:#ffd57a}
+html.arcade .geo-stop.geo-new{background:#ffe5a0;color:#24344a}
+html.arcade .geo-stop.geo-new span{color:#583721}
+html.arcade .geo-number{border-radius:0;background:#bc4867}
+html.arcade .geo-drawer .weather-badge,html.arcade .weather-badge{background:#1b2b45;color:#f6f5ff;border:2px solid #8cf9dd;border-radius:0;box-shadow:2px 2px 0 #24334e}
+html.arcade .wx-badge-foot{color:#d7e6f5}
+html.arcade .weather-panel,html.arcade .weather-body{background:#19253f;color:#f2f4ff;border-color:#4f7a90;border-radius:0}
+html.arcade .weather-tab,html.arcade .wx-card,html.arcade .wx-metrics>div,html.arcade .wx-hourly li{background:#293d58;color:#eff5ff;border-color:#567089;border-radius:0}
+html.arcade .wx-metrics span,html.arcade .wx-metrics strong,html.arcade .wx-credit,html.arcade .wx-notice,html.arcade .wx-card h5 small,html.arcade .wx-hourly small,html.arcade .wx-day-rain{color:#c6f3ea}
+html.arcade .wx-trip-day{background:#3c4564}
+html.arcade .wx-range{background:#121f35}
+html.arcade .wx-range i{background:#ffbd59}
+html.arcade .day-head{background:#17233de8;color:#eff5ff;border:2px solid #7b82bf;box-shadow:4px 4px 0 #431e4c}
+html.arcade .day-head h3{font:900 clamp(24px,4vw,42px)/1.05 var(--mono);color:#ffcc65}
+html.arcade .day-head .summary,html.arcade .day-meta{color:#d3e5f4}
+html.arcade .day-stamp{color:#a6f9df;border-color:#69e3ce}
+html.arcade .day-photo figcaption{background:#19253f;color:#d6e8fa}
+html.arcade footer{background:#11152ce6;color:#e3eaf4}
+html.arcade .hallway-credit{color:#e3eaf4}
+html.arcade :focus-visible{outline:3px solid #ffcf61;outline-offset:2px}
+html.arcade .timeline-pocket .event.new-event :focus-visible{outline-color:#552c55}
+@media(max-width:700px){
+ html.arcade .topline{gap:7px;font-size:10px;min-height:46px}
+ html.arcade .topline .brand{min-width:0}
+ html.arcade .topline>a{font-size:10px}
+ html.arcade .arcade-switch{font-size:10px;min-height:34px;padding:3px 6px}
+ html.arcade .hero{padding-block:10px}
+ html.arcade .hero-grid{gap:8px}
+ html.arcade .hero .intro{padding:10px}
+ html.arcade .intro h1{font-size:clamp(31px,8.4vw,54px)}
+ html.arcade .journal-mark{font-size:12px}
+ html.arcade .intro>p:not(.overline){font-size:12px}
+ html.arcade .hero .frontispiece{border-width:2px}
+ html.arcade .rail{gap:1px;padding:2px}
+ html.arcade .rail a{font-size:9px}
+ html.arcade .rail b{font-size:16px}
+ html.arcade .arcade-hud{font-size:8px}
+ html.arcade .timeline-head h4,html.arcade .atlas-head h4{font-size:14px}
+ html.arcade .plan{padding-top:10px}
+}
+
+.arcade-scene{display:none}
+html.arcade .hero .frontispiece{display:none}
+html.arcade .hero .arcade-scene{display:block;position:relative;background:#171935;border:3px solid #ffbd59;box-shadow:6px 6px #431e4c;padding:5px 5px 0;max-height:none;overflow:hidden}
+html.arcade .arcade-scene canvas{display:block;width:100%;height:auto;image-rendering:pixelated;aspect-ratio:352/202}
+html.arcade .hero .arcade-scene figcaption{position:static;display:flex;justify-content:space-between;gap:4px;font:10px var(--mono);padding:6px 3px;color:#a6f9df;background:#171935}
+@media(max-width:700px){html.arcade .hero .arcade-scene{padding:2px;align-self:center;border-width:2px}html.arcade .hero .arcade-scene figcaption{font-size:8px;display:block}html.arcade .hero .arcade-scene figcaption span:first-child{display:inline}}

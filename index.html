@@ -1,14 +1,16 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="arcade">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#241810">
 <meta name="description" content="A nine-day winter route through Kinosaki Onsen, Kobe and Osaka.">
 <title>Winter in Kansai · A December itinerary</title><link rel="stylesheet" href="style.css"><script defer src="place-guide.js"></script><script type="module" src="app.js"></script><script type="module" src="evening.js"></script>
+<link rel="stylesheet" href="arcade.css"><script defer src="arcade.js"></script>
 </head>
 <body>
+<canvas id="arcade-city" aria-hidden="true"></canvas>
 <a href="#itinerary" class="skip">Skip to itinerary</a>
-<header class="top"><div class="shell topline"><span class="brand"><span aria-hidden="true">冬</span> Kansai winter journal</span><a href="#itinerary">Open day maps <span aria-hidden="true">↘</span></a></div></header>
+<header class="top"><div class="shell topline"><span class="brand"><span aria-hidden="true">冬</span> Kansai winter journal</span><a href="#itinerary">Open day maps <span aria-hidden="true">↘</span></a><button type="button" class="arcade-switch" aria-pressed="true">Journal style</button></div></header>
 <main>
 <section class="hero" aria-labelledby="journal-title">
 <div class="shell hero-grid">
@@ -23,9 +25,10 @@
   <div class="frontispiece-photo"><img src="media/canal.jpg" alt="Snow-covered roofs and willows reflected in the Ōtani River at Kinosaki Onsen" width="960" height="640" fetchpriority="high"></div>
   <figcaption><span>Ōtani River, Kinosaki Onsen</span><span><a href="https://commons.wikimedia.org/wiki/File:Kinosaki_Onsen_Otani_River_2026-02_ac_(1).jpg" target="_blank" rel="noopener noreferrer">Asturio Cantabrio</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a> · cropped</span></figcaption>
  </figure>
+ <figure class="arcade-scene" aria-label="Illustrated Japanese arcade street"><canvas id="arcade-stage" width="352" height="202" aria-hidden="true"></canvas><figcaption><span>[ KANSAI 8-BIT ]</span><span>Illustrated stage</span></figcaption></figure>
 </div>
 </section>
-<div class="evening-hall" aria-hidden="true"><div class="shell evening-lintel"><img class="evening-crane" src="media/evening-crane.svg" width="180" height="95" alt="" decoding="async"></div></div>
+<div class="evening-hall" aria-hidden="true"><div class="shell evening-lintel"><img class="evening-crane" src="media/evening-crane.svg" width="180" height="95" alt="" decoding="async"><div class="arcade-hud"><span id="arcade-level">[ STAGE 01 ] KINOSAKI</span><span>+-+-+ 旅程 / 09 DAYS +-+-+</span></div></div></div>
 <section class="shell plan" id="itinerary" aria-labelledby="plan-title"><div class="sec-head"><h2 id="plan-title">The itinerary</h2><p>9 days · 3 bases<br><a href="https://docs.google.com/spreadsheets/d/13pMCiHgWHVM-K36MH5CqO2xGi8t1t6uTQOpmWjNsRHY/edit#gid=1244405820" target="_blank" rel="noopener noreferrer">Hotel stays · View-only Google Sheet <span aria-hidden="true">↗</span></a></p></div>
 <nav id="days" class="rail" aria-label="Choose a day"></nav>
 <article id="dayView"></article>
